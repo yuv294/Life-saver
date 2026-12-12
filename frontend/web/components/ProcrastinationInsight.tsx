@@ -58,7 +58,7 @@ export default function ProcrastinationInsight({ taskId, onStartFirstStep }: Pro
         onClick={analyze}
         className="text-[11px] font-body text-ink-blue hover:text-navy transition-colors flex items-center gap-1.5"
       >
-        <span>🧭</span>
+        <span aria-hidden="true">🧭</span>
         {open ? 'Hide insight' : 'Why am I avoiding this?'}
       </button>
 
@@ -86,7 +86,7 @@ export default function ProcrastinationInsight({ taskId, onStartFirstStep }: Pro
                       className="skill-badge"
                       style={{ background: style!.bg, color: style!.fg }}
                     >
-                      {style!.emoji} {d.trigger}
+                      <span aria-hidden="true">{style!.emoji}</span> {d.trigger}
                     </span>
                     <span className="text-[11px] text-subtle font-body">the likely root</span>
                   </div>
@@ -109,7 +109,7 @@ export default function ProcrastinationInsight({ taskId, onStartFirstStep }: Pro
                       className="flex-shrink-0 text-[11px] font-medium text-white px-3 py-1.5 rounded-xl font-body transition-transform hover:-translate-y-0.5"
                       style={{ background: 'var(--btn-sage)' }}
                     >
-                      Start →
+                      Start <span aria-hidden="true">→</span>
                     </button>
                   </div>
                 </div>

@@ -61,7 +61,7 @@ export default function EnergyNow() {
         <p className="text-[12px] text-muted font-body leading-snug">{FIT[now.label]}</p>
         {microBreak && (
           <p className="text-[11px] text-subtle font-body mt-1">
-            ☕ Good micro-break around <b>{fmt(microBreak.start)}</b> (energy dips)
+            <span aria-hidden="true">☕</span> Good micro-break around <b>{fmt(microBreak.start)}</b> (energy dips)
           </p>
         )}
       </div>

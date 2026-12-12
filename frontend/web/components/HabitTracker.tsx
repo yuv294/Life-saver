@@ -25,13 +25,13 @@ export default function HabitTracker() {
     <div className="glass-card p-6">
       <div className="flex items-center justify-between mb-5">
         <div className="flex items-center gap-2">
-          <span className="text-base">{graduated ? '🌟' : '🌱'}</span>
+          <span aria-hidden="true" className="text-base">{graduated ? '🌟' : '🌱'}</span>
           <h3 className="text-[15px] font-bold text-navy" style={{ fontFamily: 'Fraunces, serif' }}>
             {graduated ? 'Journey complete' : '21 / 90 journey'}
           </h3>
         </div>
         <span className="text-[12px] text-subtle font-body">
-          {graduated ? '✨ 90 days' : `${streak} day${streak === 1 ? '' : 's'}${next ? ` · ${next - streak} to ${LABELS[next]}` : ''}`}
+          {graduated ? '90 days' : `${streak} day${streak === 1 ? '' : 's'}${next ? ` · ${next - streak} to ${LABELS[next]}` : ''}`}
         </span>
       </div>
 
@@ -41,13 +41,13 @@ export default function HabitTracker() {
           className="rounded-2xl p-5 mb-5 text-center"
           style={{ background: 'linear-gradient(135deg, rgba(126,191,149,0.18), rgba(245,201,106,0.18))', border: '1px solid rgba(126,191,149,0.35)' }}
         >
-          <div className="text-3xl mb-2">🎉</div>
+          <div aria-hidden="true" className="text-3xl mb-2">🎉</div>
           <p className="text-[15px] font-bold text-navy font-body mb-1" style={{ fontFamily: 'Fraunces, serif' }}>
             You made it — 90 days.
           </p>
           <p className="text-[12.5px] text-muted font-body leading-relaxed">
             This isn't a streak anymore — it's who you are now. We'll stop the counter here;
-            the habit is yours to keep. 🌿
+            the habit is yours to keep. <span aria-hidden="true">🌿</span>
           </p>
         </motion.div>
       )}

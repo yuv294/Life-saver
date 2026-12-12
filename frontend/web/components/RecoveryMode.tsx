@@ -36,7 +36,7 @@ export default function RecoveryMode({ tasks, onExit, onUpdate }: { tasks: Task[
       >
         <motion.div
           animate={{ scale: [1, 1.06, 1] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-          className="text-5xl mb-6" style={{ filter: 'drop-shadow(0 0 20px rgba(184,169,212,0.5))' }}
+          aria-hidden="true" className="text-5xl mb-6" style={{ filter: 'drop-shadow(0 0 20px rgba(184,169,212,0.5))' }}
         >
           🌙
         </motion.div>
@@ -49,7 +49,7 @@ export default function RecoveryMode({ tasks, onExit, onUpdate }: { tasks: Task[
 
         {done || !task ? (
           <div className="card p-10" style={{ background: 'linear-gradient(135deg, rgba(126,191,149,0.12), rgba(184,169,212,0.12))' }}>
-            <div className="text-4xl mb-3">{done ? '✨' : '🫧'}</div>
+            <div aria-hidden="true" className="text-4xl mb-3">{done ? '✨' : '🫧'}</div>
             <p className="text-lg font-body" style={{ color: 'var(--text)' }}>
               {done ? "That's enough. Be proud of that." : "Nothing needs you right now. Rest."}
             </p>
@@ -73,13 +73,13 @@ export default function RecoveryMode({ tasks, onExit, onUpdate }: { tasks: Task[
               className="w-full py-3 rounded-2xl text-white text-sm font-medium font-body transition-transform hover:-translate-y-0.5"
               style={{ background: 'var(--btn-sage)' }}
             >
-              I did this one ✓
+              I did this one <span aria-hidden="true">✓</span>
             </button>
           </motion.div>
         )}
 
         <button onClick={onExit} className="mt-8 text-sm font-body transition-colors" style={{ color: 'var(--text-muted)' }}>
-          ← Back to full view
+          <span aria-hidden="true">←</span> Back to full view
         </button>
       </motion.div>
     </div>

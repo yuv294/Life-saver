@@ -52,7 +52,7 @@ export default function ContextSave({ taskId }: Props) {
         onClick={toggle}
         className="text-[11px] font-body text-subtle hover:text-navy transition-colors flex items-center gap-1.5"
       >
-        <span>⏸️</span>
+        <span aria-hidden="true">⏸️</span>
         {open ? 'Hide context' : 'Pause & save context'}
       </button>
 
@@ -74,7 +74,7 @@ export default function ContextSave({ taskId }: Props) {
               ) : breadcrumb ? (
                 <div className="rounded-xl p-3" style={{ background: '#FBEFD6' }}>
                   <p className="text-[10px] uppercase tracking-widest font-body mb-1.5 font-semibold" style={{ color: '#8A5A00' }}>
-                    🍞 Where you left off
+                    <span aria-hidden="true">🍞</span> Where you left off
                   </p>
                   <p className="text-[12.5px] font-body leading-relaxed whitespace-pre-wrap" style={{ color: '#3F3A2A' }}>
                     {breadcrumb}
@@ -100,7 +100,7 @@ export default function ContextSave({ taskId }: Props) {
                     className="text-[11px] font-medium text-white px-3 py-1.5 rounded-xl font-body transition-transform hover:-translate-y-0.5 disabled:opacity-50"
                     style={{ background: 'var(--btn-blue)' }}
                   >
-                    {saving ? 'Saving…' : '✦ Save context'}
+                    {saving ? 'Saving…' : <><span aria-hidden="true">✦</span> Save context</>}
                   </button>
                 </div>
               </div>

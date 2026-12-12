@@ -124,13 +124,14 @@ export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
                 <h2 className="text-xl font-bold text-navy" style={{ fontFamily: 'Fraunces, serif' }}>
                   Add a task
                 </h2>
-                <p className="text-subtle text-xs font-body mt-0.5">One small step at a time ✦</p>
+                <p className="text-subtle text-xs font-body mt-0.5">One small step at a time <span aria-hidden="true">✦</span></p>
               </div>
               <button
                 onClick={onClose}
                 className="w-8 h-8 rounded-full bg-navy/5 hover:bg-navy/10 flex items-center justify-center text-subtle hover:text-navy transition-all"
+                aria-label="Close"
               >
-                ✕
+                <span aria-hidden="true">✕</span>
               </button>
             </div>
 
@@ -142,7 +143,7 @@ export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
                   onClick={() => setVoiceMode(m === 'voice')}
                   className={`flex-1 py-2 rounded-xl text-sm font-medium font-body transition-all duration-200 ${voiceMode === (m === 'voice') ? 'bg-[var(--surface-hover)] text-navy shadow-sm ring-1 ring-[var(--control-edge)]' : 'text-subtle hover:text-navy'}`}
                 >
-                  {m === 'text' ? '✍ Type' : '🎤 Voice'}
+                  <span aria-hidden="true">{m === 'text' ? '✍' : '🎤'}</span> {m === 'text' ? 'Type' : 'Voice'}
                 </button>
               ))}
             </div>
@@ -154,9 +155,10 @@ export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
                   whileTap={{ scale: 0.95 }}
                   onClick={recording ? stopRecording : startRecording}
                   disabled={saving}
+                  aria-label={recording ? 'Stop recording' : 'Start recording'}
                   className={`w-20 h-20 rounded-full flex items-center justify-center text-3xl transition-all duration-300 ${recording ? 'bg-coral/20 border-2 border-coral animate-pulse' : 'border-2 border-[var(--control-edge)] hover:border-night-blue bg-night-blue/5'}`}
                 >
-                  {saving ? '✦' : recording ? '⏹' : '🎤'}
+                  <span aria-hidden="true">{saving ? '✦' : recording ? '⏹' : '🎤'}</span>
                 </motion.button>
                 <p className="text-muted text-sm font-body text-center">
                   {saving ? 'Gemini is thinking…' : recording ? 'Recording… tap to stop' : 'Tap to speak your task'}
@@ -215,7 +217,7 @@ export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
 
                 {showHint && (
                   <div className="rounded-xl p-3 flex items-start gap-2" style={{ background: '#FBEFD6' }}>
-                    <span className="text-sm">📈</span>
+                    <span aria-hidden="true" className="text-sm">📈</span>
                     <p className="text-[12px] font-body leading-relaxed" style={{ color: '#46402A' }}>
                       You estimated {estNum}h. Your completed tasks run <b>{inflation}×</b> longer than planned —
                       consider <button type="button" onClick={() => setForm(f => ({ ...f, estimated_hours: String(suggested) }))} className="font-bold underline" style={{ color: '#8A5A00' }}>~{suggested}h</button>.
@@ -238,7 +240,7 @@ export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
                           style={dependsOn.includes(t.id) ? { background: 'var(--btn-blue)' } : {}}
                           title={t.title}
                         >
-                          {dependsOn.includes(t.id) ? '✓ ' : ''}{t.title.length > 28 ? t.title.slice(0, 28) + '…' : t.title}
+                          {dependsOn.includes(t.id) && <span aria-hidden="true">✓ </span>}{t.title.length > 28 ? t.title.slice(0, 28) + '…' : t.title}
                         </button>
                       ))}
                     </div>
@@ -254,7 +256,7 @@ export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
                     boxShadow: '0 4px 16px rgba(109, 143, 216, 0.3)',
                   }}
                 >
-                  {saving ? 'Adding…' : '✦ Add task'}
+                  {saving ? 'Adding…' : <><span aria-hidden="true">✦</span> Add task</>}
                 </button>
               </form>
             )}

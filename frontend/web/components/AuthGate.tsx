@@ -26,7 +26,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="card glow-ring p-12 max-w-md w-full text-center"
         >
-          <div className="flex justify-center gap-4 mb-8">
+          <div aria-hidden="true" className="flex justify-center gap-4 mb-8">
             {[14, 22, 14].map((size, i) => (
               <span key={i} className="anim-float" style={{ fontSize: size, color: 'var(--blue)', animationDelay: `${i * 0.7}s` }}>
                 {i === 1 ? '✦' : '✧'}
@@ -44,7 +44,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
             procrastination fingerprinting, morning briefs.
           </p>
 
-          <div className="flex items-center justify-center gap-2 mb-8" style={{ opacity: 0.3 }}>
+          <div aria-hidden="true" className="flex items-center justify-center gap-2 mb-8" style={{ opacity: 0.3 }}>
             <div className="c-dot" />
             <div style={{ height: 1, width: 64, background: 'var(--blue)' }} />
             <div className="c-dot" />

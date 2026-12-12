@@ -205,14 +205,14 @@ export default function ConstellationMap({ tasks, width: widthProp = 600, height
           </p>
         </div>
         <div className="flex gap-3 flex-shrink-0">
-          <div className="flex items-center gap-1.5"><span className="text-[12px]" style={{ color: 'var(--ink-amber)' }}>✦</span><span className="text-[10px] text-subtle font-body">done</span></div>
-          <div className="flex items-center gap-1.5"><span className="text-[12px] text-subtle">○</span><span className="text-[10px] text-subtle font-body">to do</span></div>
+          <div className="flex items-center gap-1.5"><span aria-hidden="true" className="text-[12px]" style={{ color: 'var(--ink-amber)' }}>✦</span><span className="text-[10px] text-subtle font-body">done</span></div>
+          <div className="flex items-center gap-1.5"><span aria-hidden="true" className="text-[12px] text-subtle">○</span><span className="text-[10px] text-subtle font-body">to do</span></div>
         </div>
       </div>
 
       {tasks.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-12 text-center">
-          <div className="text-4xl mb-3 opacity-30">✦</div>
+          <div aria-hidden="true" className="text-4xl mb-3 opacity-30">✦</div>
           <p className="text-subtle text-sm font-body">Add tasks to light up your sky</p>
         </div>
       ) : (

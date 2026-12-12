@@ -16,7 +16,7 @@ export default function SkillLevels({ tasks }: { tasks: Task[] }) {
   return (
     <div className="glass-card p-6">
       <div className="flex items-center gap-2 mb-4">
-        <span className="text-base">🎖️</span>
+        <span aria-hidden="true" className="text-base">🎖️</span>
         <div>
           <h3 className="text-[15px] font-bold text-navy" style={{ fontFamily: 'Fraunces, serif' }}>
             Skill levels

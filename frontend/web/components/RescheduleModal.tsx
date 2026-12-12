@@ -93,11 +93,11 @@ export default function RescheduleModal({ task, open, onClose, onDone }: Props) 
                 <p className="text-subtle text-[13px] font-body mt-0.5 line-clamp-1">{task.title}</p>
                 {task.reschedule_count > 0 && (
                   <p className="text-[11px] text-ink-amber font-body mt-1">
-                    ↺ Moved {task.reschedule_count} time{task.reschedule_count === 1 ? '' : 's'} already
+                    <span aria-hidden="true">↺</span> Moved {task.reschedule_count} time{task.reschedule_count === 1 ? '' : 's'} already
                   </p>
                 )}
               </div>
-              <button onClick={onClose} className="w-8 h-8 rounded-full bg-navy/5 hover:bg-navy/10 flex items-center justify-center text-subtle">✕</button>
+              <button onClick={onClose} className="w-8 h-8 rounded-full bg-navy/5 hover:bg-navy/10 flex items-center justify-center text-subtle" aria-label="Close"><span aria-hidden="true">✕</span></button>
             </div>
 
             {loading ? (
@@ -110,7 +110,7 @@ export default function RescheduleModal({ task, open, onClose, onDone }: Props) 
             ) : opts.no_options ? (
               <div>
                 <div className="flex items-center gap-2 mb-3 text-ink-amber">
-                  <span>⚠️</span>
+                  <span aria-hidden="true">⚠️</span>
                   <span className="text-sm font-medium font-body">No viable windows before your deadline</span>
                 </div>
                 <p className="text-muted text-[13px] font-body mb-4">When there’s no room left, the move isn’t the answer. Consider:</p>
@@ -175,8 +175,8 @@ export default function RescheduleModal({ task, open, onClose, onDone }: Props) 
                         <div className="h-full rounded-full" style={{ width: `${w.energy_score * 100}%`, background: energyColor(w.energy_score) }} />
                       </div>
                       <div className="flex items-center gap-3 mt-2 text-[11px] text-subtle font-body">
-                        {w.tasks_displaced > 0 && <span>↔ displaces {w.tasks_displaced}</span>}
-                        {w.cascade_impact > 0 && <span>🌊 affects {w.cascade_impact} downstream</span>}
+                        {w.tasks_displaced > 0 && <span><span aria-hidden="true">↔</span> displaces {w.tasks_displaced}</span>}
+                        {w.cascade_impact > 0 && <span><span aria-hidden="true">🌊</span> affects {w.cascade_impact} downstream</span>}
                         {w.tasks_displaced === 0 && w.cascade_impact === 0 && <span>No conflicts</span>}
                       </div>
                     </button>

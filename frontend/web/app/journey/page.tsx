@@ -116,7 +116,7 @@ export default function JourneyPage() {
               ].map(s => (
                 <div key={s.label} className="flex items-center justify-between py-3 border-b border-navy/5 last:border-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-sm" style={{ color: s.color }}>{s.icon}</span>
+                    <span aria-hidden="true" className="text-sm" style={{ color: s.color }}>{s.icon}</span>
                     <span className="text-sm text-muted font-body">{s.label}</span>
                   </div>
                   <span className="text-xl font-bold font-body" style={{ fontFamily: 'Fraunces, serif', color: s.color }}>
@@ -154,7 +154,7 @@ export default function JourneyPage() {
                 className="lg:col-span-2 glass-card p-6"
               >
                 <div className="flex items-center gap-2 mb-5">
-                  <span className="text-base">⚡</span>
+                  <span aria-hidden="true" className="text-base">⚡</span>
                   <div>
                     <h3 className="text-[15px] font-bold text-navy font-display" style={{ fontFamily: 'Fraunces, serif' }}>
                       Energy forecast
@@ -184,7 +184,7 @@ export default function JourneyPage() {
             >
               <div className="glass-card p-6">
                 <div className="flex items-center gap-2 mb-4">
-                  <span className="text-base">🌟</span>
+                  <span aria-hidden="true" className="text-base">🌟</span>
                   <h3 className="text-[15px] font-bold text-navy" style={{ fontFamily: 'Fraunces, serif' }}>
                     Wins wall
                   </h3>
@@ -203,7 +203,7 @@ export default function JourneyPage() {
                         transition={{ delay: i * 0.05 + 0.5 }}
                         className="flex items-center gap-2.5 py-2 border-b border-navy/5 last:border-0"
                       >
-                        <span className="text-ink-amber text-sm">✦</span>
+                        <span aria-hidden="true" className="text-ink-amber text-sm">✦</span>
                         <span className="text-[13px] text-navy/70 font-body line-clamp-1">{t.title}</span>
                       </motion.div>
                     ))}

@@ -23,7 +23,7 @@ export default function SkillClusters() {
   return (
     <div>
       <div className="flex items-center gap-2 mb-3">
-        <span className="text-base">◈</span>
+        <span aria-hidden="true" className="text-base">◈</span>
         <span className="text-xs font-medium text-subtle tracking-widest uppercase font-body">
           Cognitive sessions — batch by skill
         </span>

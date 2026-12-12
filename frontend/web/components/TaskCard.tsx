@@ -63,6 +63,7 @@ export default function TaskCard({ task, onUpdate, compact = false }: Props) {
           onClick={handleComplete}
           className="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full border-2 border-[var(--control-edge)] hover:border-sage hover:bg-sage/10 transition-all duration-200 flex items-center justify-center"
           title="Mark complete"
+          aria-label={`Mark complete: ${task.title}`}
         >
           <div className="w-2 h-2 rounded-full bg-transparent group-hover:bg-sage transition-colors duration-200" />
         </button>
@@ -137,7 +138,7 @@ export default function TaskCard({ task, onUpdate, compact = false }: Props) {
             onClick={() => setReschedOpen(true)}
             className="mt-2 text-[11px] font-body text-subtle hover:text-navy transition-colors flex items-center gap-1.5"
           >
-            <span>🗓️</span> Reschedule
+            <span aria-hidden="true">🗓️</span> Reschedule<span className="sr-only">: {task.title}</span>
           </button>
           <RescheduleModal
             task={task}

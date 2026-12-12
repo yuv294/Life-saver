@@ -45,7 +45,7 @@ export default function DailyBrief() {
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1">
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="text-lg">🌙</span>
+            <span aria-hidden="true" className="text-lg">🌙</span>
             <span className="text-xs font-medium text-subtle tracking-widest uppercase font-body">
               Daily Clarity
             </span>
@@ -76,7 +76,7 @@ export default function DailyBrief() {
               Thinking…
             </>
           ) : (
-            <>✦ Ask Gemini</>
+            <><span aria-hidden="true">✦</span> Ask Gemini</>
           )}
         </button>
       </div>

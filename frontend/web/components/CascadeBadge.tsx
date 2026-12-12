@@ -40,7 +40,7 @@ export default function CascadeBadge({ taskId, severity }: Props) {
   return (
     <div className="mt-3 pt-3 border-t border-navy/5">
       <button onClick={toggle} className="flex items-center gap-1.5 text-left">
-        <span className="text-[11px]">🌊</span>
+        <span aria-hidden="true" className="text-[11px]">🌊</span>
         <span className="text-[11px] text-subtle font-body hover:text-navy transition-colors">
           Delays {severity} other task{severity === 1 ? '' : 's'}
         </span>
@@ -65,7 +65,7 @@ export default function CascadeBadge({ taskId, severity }: Props) {
                 <ul className="space-y-1">
                   {data.at_risk_titles.map((title, i) => (
                     <li key={i} className="flex items-center gap-1.5 text-[12px] text-muted font-body">
-                      <span className="text-subtle">↳</span> {title}
+                      <span aria-hidden="true" className="text-subtle">↳</span> {title}
                     </li>
                   ))}
                 </ul>

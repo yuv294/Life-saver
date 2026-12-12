@@ -21,7 +21,7 @@ export default function Nav({ onAdd }: { onAdd?: () => void }) {
     <nav className="flex items-center justify-between px-6 pt-6 pb-3 gap-4">
       {/* Logo */}
       <Link href="/" className="flex items-center gap-2 flex-shrink-0">
-        <span style={{ color: 'var(--amber)', fontSize: 18 }}>✦</span>
+        <span aria-hidden="true" style={{ color: 'var(--amber)', fontSize: 18 }}>✦</span>
         <span style={{ fontFamily: 'Fraunces, serif', color: 'var(--text)', fontSize: 17, fontWeight: 700 }}>
           Life Saver
         </span>
@@ -55,7 +55,7 @@ export default function Nav({ onAdd }: { onAdd?: () => void }) {
             style={{ color: 'var(--text-muted)' }}
             title="Connect Google Calendar so scheduling can read/write real events"
           >
-            📅 Connect Calendar
+            <span aria-hidden="true">📅</span> Connect Calendar
           </button>
         )}
 
@@ -65,7 +65,7 @@ export default function Nav({ onAdd }: { onAdd?: () => void }) {
             className="flex items-center gap-1.5 px-4 py-2 rounded-2xl text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 anim-pulse-glow"
             style={{ background: 'var(--btn-blue)' }}
           >
-            <span>+</span> Add Task
+            <span aria-hidden="true">+</span> Add Task
           </button>
         )}
 
@@ -73,14 +73,17 @@ export default function Nav({ onAdd }: { onAdd?: () => void }) {
         <button onClick={toggle}
           className="w-9 h-9 card rounded-full flex items-center justify-center text-base hover:scale-110 transition-transform"
           title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+          aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
         >
-          {theme === 'dark' ? '☀' : '🌙'}
+          <span aria-hidden="true">{theme === 'dark' ? '☀' : '🌙'}</span>
         </button>
 
         {/* User */}
         {user ? (
           <button onClick={signOut} className="flex items-center gap-2 text-sm transition-colors"
             style={{ color: 'var(--text-muted)' }}
+            title="Sign out"
+            aria-label={`${user.displayName?.split(' ')[0] ?? 'Account'}: sign out`}
           >
             {user.photoURL
               ? <img src={user.photoURL} alt="" className="w-7 h-7 rounded-full" />

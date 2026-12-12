@@ -79,7 +79,7 @@ export default function Home() {
                 style={{ color: 'var(--text-muted)' }}
                 title="Feeling overwhelmed? Switch to a calm, one-task view"
               >
-                🌙 Recovery mode
+                <span aria-hidden="true">🌙</span> Recovery mode
               </button>
             </div>
             <div className="flex items-baseline gap-3">
@@ -119,7 +119,7 @@ export default function Home() {
               {nextSession && nextSession.cluster && (
                 <motion.div {...stagger(2)} className="glass-card p-5">
                   <div className="flex items-center gap-2 mb-3">
-                    <span className="text-base">⭐</span>
+                    <span aria-hidden="true" className="text-base">⭐</span>
                     <span className="text-xs font-medium text-subtle tracking-widest uppercase font-body">Best next session</span>
                   </div>
                   <p className="text-navy font-medium font-body text-[15px]">
@@ -172,7 +172,7 @@ export default function Home() {
 
               {pending.length === 0 && !loading && (
                 <motion.div {...stagger(2)} className="glass-card p-10 text-center">
-                  <div className="text-4xl mb-3">✨</div>
+                  <div aria-hidden="true" className="text-4xl mb-3">✨</div>
                   <h3 className="text-lg font-bold text-navy mb-1" style={{ fontFamily: 'Fraunces, serif' }}>
                     Sky is clear
                   </h3>
@@ -208,7 +208,7 @@ export default function Home() {
                 className="glass-card p-5 text-center"
                 style={{ animation: 'float 10s ease-in-out infinite 1s' }}
               >
-                <div className="text-5xl mb-2" style={{ filter: 'drop-shadow(0 0 12px rgba(245,201,106,0.4))' }}>🌙</div>
+                <div aria-hidden="true" className="text-5xl mb-2" style={{ filter: 'drop-shadow(0 0 12px rgba(245,201,106,0.4))' }}>🌙</div>
                 <p className="text-subtle text-xs font-body font-light leading-relaxed">
                   You don't have to do<br />everything. Just the<br />next small thing.
                 </p>
@@ -231,8 +231,9 @@ export default function Home() {
             boxShadow: '0 6px 24px rgba(109, 143, 216, 0.45)',
           }}
           title="Add task"
+          aria-label="Add task"
         >
-          +
+          <span aria-hidden="true">+</span>
         </motion.button>
 
         <CreateTaskModal

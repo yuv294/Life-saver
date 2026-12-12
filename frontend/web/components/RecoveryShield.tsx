@@ -33,12 +33,12 @@ export default function RecoveryShield() {
   return (
     <div className="glass-card p-5">
       <div className="flex items-center gap-2 mb-3">
-        <span className="text-base">🛡️</span>
+        <span aria-hidden="true" className="text-base">🛡️</span>
         <h3 className="text-[14px] font-bold text-navy" style={{ fontFamily: 'Fraunces, serif' }}>Recovery shields</h3>
       </div>
       <div className="flex items-center gap-1.5 mb-3">
         {Array.from({ length: TOTAL }).map((_, i) => (
-          <motion.span key={i} initial={false} animate={{ scale: i < remaining ? 1 : 0.85, opacity: i < remaining ? 1 : 0.3 }}
+          <motion.span key={i} aria-hidden="true" initial={false} animate={{ scale: i < remaining ? 1 : 0.85, opacity: i < remaining ? 1 : 0.3 }}
             style={{ fontSize: 18, filter: i < remaining ? 'none' : 'grayscale(1)' }}>
             🛡️
           </motion.span>

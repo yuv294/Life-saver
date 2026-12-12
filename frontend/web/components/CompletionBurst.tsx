@@ -17,7 +17,7 @@ export default function CompletionBurst({ onDone }: Props) {
   }, [onDone])
 
   return (
-    <div className="absolute inset-0 z-30 flex items-center justify-center pointer-events-none overflow-visible">
+    <div aria-hidden="true" className="absolute inset-0 z-30 flex items-center justify-center pointer-events-none overflow-visible">
       {/* central flash */}
       <motion.div
         initial={{ scale: 0, opacity: 0.8 }}

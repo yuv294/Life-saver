@@ -112,7 +112,7 @@ export default function TasksPage() {
                 className="text-sm font-semibold text-white font-body rounded-xl px-4 py-2.5 transition-transform hover:-translate-y-0.5 disabled:opacity-60 flex items-center gap-2"
                 style={{ background: 'var(--btn-blue)', boxShadow: '0 4px 16px rgba(109,143,216,0.4)' }}
               >
-                {auditLoading ? 'Auditing…' : '✦ Audit backlog'}
+                {auditLoading ? 'Auditing…' : <><span aria-hidden="true">✦</span> Audit backlog</>}
               </button>
             </div>
           </motion.div>
@@ -125,7 +125,7 @@ export default function TasksPage() {
               className="glass-card p-5 mb-5 border border-amber/30"
             >
               <div className="flex items-center gap-2 mb-3">
-                <span>🌊</span>
+                <span aria-hidden="true">🌊</span>
                 <span className="text-sm font-medium text-navy font-body">Backlog health: {auditResult.health_score}/100</span>
               </div>
               <div className="space-y-3">
@@ -145,7 +145,9 @@ export default function TasksPage() {
                           className={`text-[11px] font-body px-2.5 py-1 rounded-lg transition-all hover:-translate-y-0.5 ${a === c.recommendation ? 'text-white' : 'text-muted glass-card'}`}
                           style={a === c.recommendation ? { background: a === 'abandon' ? 'var(--btn-coral)' : 'var(--btn-blue)' } : {}}
                         >
-                          {a === 'abandon' ? '🗑 Abandon' : a === 'delegate' ? '🤝 Delegate' : '⏳ Defer 2w'}
+                          <span aria-hidden="true">{a === 'abandon' ? '🗑' : a === 'delegate' ? '🤝' : '⏳'}</span>{' '}
+                          {a === 'abandon' ? 'Abandon' : a === 'delegate' ? 'Delegate' : 'Defer 2w'}
+                          <span className="sr-only">: {c.task_title}</span>
                         </button>
                       ))}
                     </div>
@@ -179,7 +181,7 @@ export default function TasksPage() {
             </div>
           ) : filtered.length === 0 ? (
             <div className="glass-card p-12 text-center">
-              <div className="text-3xl mb-3 opacity-30">✦</div>
+              <div aria-hidden="true" className="text-3xl mb-3 opacity-30">✦</div>
               <p className="text-subtle text-sm font-body">Nothing here yet</p>
             </div>
           ) : (
@@ -222,8 +224,9 @@ export default function TasksPage() {
             background: 'var(--btn-blue)',
             boxShadow: '0 6px 24px rgba(109, 143, 216, 0.45)',
           }}
+          aria-label="Add task"
         >
-          +
+          <span aria-hidden="true">+</span>
         </motion.button>
 
         <CreateTaskModal open={createOpen} onClose={() => setCreateOpen(false)} onCreated={load} />

@@ -34,14 +34,14 @@ export default function OverdueRecovery() {
       style={{ borderLeft: '3px solid #E08A76' }}
     >
       <button onClick={() => setOpen(o => !o)} className="w-full flex items-center gap-2 text-left">
-        <span>⚠️</span>
+        <span aria-hidden="true">⚠️</span>
         <div className="flex-1 min-w-0">
           <p className="text-[13px] font-medium text-navy font-body">
             “{plan.task_title}” is {plan.days_overdue} day{plan.days_overdue === 1 ? '' : 's'} overdue
           </p>
           <p className="text-[12px] text-muted font-body">Tap for a recovery plan{plan.critical_path_affected ? ' · on critical path' : ''}</p>
         </div>
-        <span className="text-subtle text-xs">{open ? '▲' : '▼'}</span>
+        <span aria-hidden="true" className="text-subtle text-xs">{open ? '▲' : '▼'}</span>
       </button>
 
       <AnimatePresence>
