@@ -20,11 +20,11 @@ export default function Nav({ onAdd }: { onAdd?: () => void }) {
   ]
 
   return (
-    <header className="flex items-center justify-between px-6 pt-6 pb-3 gap-4">
+    <header className="flex flex-wrap items-center justify-between px-6 pt-6 pb-3 gap-x-4 gap-y-3">
       {/* Logo */}
       <Link href="/" className="flex items-center gap-2 flex-shrink-0">
         <span aria-hidden="true" style={{ color: 'var(--amber)', fontSize: 18 }}>✦</span>
-        <span style={{ fontFamily: 'Fraunces, serif', color: 'var(--text)', fontSize: 17, fontWeight: 700 }}>
+        <span className="sr-only sm:not-sr-only" style={{ fontFamily: 'Fraunces, serif', color: 'var(--text)', fontSize: 17, fontWeight: 700 }}>
           Life Saver
         </span>
       </Link>
@@ -32,7 +32,7 @@ export default function Nav({ onAdd }: { onAdd?: () => void }) {
       {/* Nav pills */}
       <nav aria-label="Main" className="flex items-center gap-0.5 card px-2 py-1.5 rounded-2xl">
         {links.map(l => (
-          <Link key={l.href} href={l.href} aria-current={path === l.href ? 'page' : undefined} className="relative px-4 py-1.5 rounded-xl text-sm font-medium transition-colors duration-200"
+          <Link key={l.href} href={l.href} aria-current={path === l.href ? 'page' : undefined} className="relative px-2.5 sm:px-4 py-1.5 whitespace-nowrap rounded-xl text-sm font-medium transition-colors duration-200"
             style={{ color: path === l.href ? 'var(--text)' : 'var(--text-muted)' }}
           >
             {path === l.href && (
@@ -47,7 +47,7 @@ export default function Nav({ onAdd }: { onAdd?: () => void }) {
       </nav>
 
       {/* Right side */}
-      <div className="flex items-center gap-3 flex-shrink-0">
+      <div className="flex items-center gap-3 flex-shrink-0 ml-auto">
         {user && <StreakFlame />}
 
         {/* Calendar connect */}

@@ -47,3 +47,21 @@ for (const theme of ['dark', 'light']) {
     })
   }
 }
+
+// WCAG 1.4.10 Reflow: at 320px nothing may be cut off. <body> hides horizontal overflow, so
+// anything past the right edge would be unreachable. Rows that scroll on their own are fine.
+for (const path of ['/', '/tasks', '/journey']) {
+  test(`${path} fits a 320px wide screen`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 })
+    await page.goto(path, { waitUntil: 'networkidle' })
+    await page.waitForTimeout(1500)
+    const cutOff = await page.evaluate(() => Array.from(document.querySelectorAll('a, button, h1, h2, h3, p')).filter((el) => {
+      if (el.closest('.skip-link, .sr-only, [aria-hidden="true"]') || el.getBoundingClientRect().right <= window.innerWidth + 1) return false
+      for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+        if (/auto|scroll/.test(getComputedStyle(p).overflowX)) return false
+      }
+      return true
+    }).map((el) => el.textContent))
+    expect(cutOff).toEqual([])
+  })
+}
