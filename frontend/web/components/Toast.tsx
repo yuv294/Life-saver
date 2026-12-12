@@ -28,10 +28,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     setTimeout(() => setSpoken(msg), 100)
   }, [])
 
+  const icons: Record<ToastType, string> = { success: '✓', error: '!', info: 'i' }
   const colors: Record<ToastType, string> = {
-    success: 'var(--sage)',
-    error:   'var(--coral)',
-    info:    'var(--blue)',
+    success: 'var(--ink-sage)',
+    error:   'var(--ink-coral)',
+    info:    'var(--ink-blue)',
   }
 
   return (
@@ -49,8 +50,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               transition={{ duration: 0.25 }}
               className="pointer-events-auto card px-4 py-3 flex items-center gap-3 max-w-xs"
             >
-              <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: colors[i.type] }} />
-              <span className="text-sm" style={{ color: 'var(--text)' }}>{i.msg}</span>
+              <span aria-hidden="true" className="text-sm font-bold flex-shrink-0" style={{ color: colors[i.type] }}>{icons[i.type]}</span>
+              <span className="text-sm" style={{ color: 'var(--text)' }}>{i.type === 'error' && <span className="sr-only">Error: </span>}{i.msg}</span>
             </motion.div>
           ))}
         </AnimatePresence>

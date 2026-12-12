@@ -11,6 +11,9 @@ import RescheduleModal from './RescheduleModal'
 import CascadeBadge from './CascadeBadge'
 import CompletionBurst from './CompletionBurst'
 
+// Same words as the Difficulty field in the Add task form.
+const COMPLEXITY_LABEL: Record<string, string> = { low: 'Easy', medium: 'Medium', high: 'Hard' }
+
 const COMPLEXITY_DOTS: Record<string, string> = {
   low: '#7EBF95',
   medium: '#F5C96A',
@@ -76,11 +79,14 @@ export default function TaskCard({ task, onUpdate, compact = false }: Props) {
         {/* Complete checkbox */}
         <button
           onClick={handleComplete}
-          className="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full border-2 border-[var(--control-edge)] hover:border-sage hover:bg-sage/10 transition-all duration-200 flex items-center justify-center"
-          title="Mark complete"
-          aria-label={`Mark complete: ${task.title}`}
+          aria-disabled={isComplete}
+          className={`mt-0.5 flex-shrink-0 w-5 h-5 rounded-full border-2 transition-all duration-200 flex items-center justify-center ${isComplete ? 'border-ink-sage cursor-default' : 'border-[var(--control-edge)] hover:border-sage hover:bg-sage/10'}`}
+          title={isComplete ? 'Completed' : 'Mark complete'}
+          aria-label={`${isComplete ? 'Completed' : 'Mark complete'}: ${task.title}`}
         >
-          <div className="w-2 h-2 rounded-full bg-transparent group-hover:bg-sage transition-colors duration-200" />
+          {isComplete
+            ? <span aria-hidden="true" className="text-[11px] leading-none font-bold text-ink-sage">✓</span>
+            : <div className="w-2 h-2 rounded-full bg-transparent group-hover:bg-sage transition-colors duration-200" />}
         </button>
 
         <div className="flex-1 min-w-0">
@@ -120,22 +126,27 @@ export default function TaskCard({ task, onUpdate, compact = false }: Props) {
             {/* Complexity dot */}
             <div className="flex items-center gap-1">
               <div
+                aria-hidden="true"
                 className="w-2 h-2 rounded-full"
                 style={{ background: COMPLEXITY_DOTS[task.complexity] || '#B8A9D4' }}
               />
-              <span className="text-[11px] text-subtle font-body">{task.estimated_hours}h</span>
+              <span className="text-[11px] text-subtle font-body">{COMPLEXITY_LABEL[task.complexity] && `${COMPLEXITY_LABEL[task.complexity]} · `}{task.estimated_hours}h</span>
             </div>
 
             {/* Deadline */}
             {daysUntil !== null && (
               <span className={`text-[11px] font-body ${daysUntil <= 1 ? 'text-ink-coral font-medium' : daysUntil <= 3 ? 'text-ink-amber' : 'text-subtle'}`}>
-                {daysUntil === 0 ? 'today' : daysUntil < 0 ? 'overdue' : `${daysUntil}d`}
+                {daysUntil === 0 ? 'today' : daysUntil < 0 ? (
+                  <><span aria-hidden="true">⚠ </span>overdue</>
+                ) : (
+                  <><span aria-hidden="true">{daysUntil}d</span><span className="sr-only">due in {daysUntil} day{daysUntil === 1 ? '' : 's'}</span></>
+                )}
               </span>
             )}
 
             {/* Rescheduled */}
             {task.reschedule_count > 0 && (
-              <span className="text-[11px] text-subtle font-body">↺ {task.reschedule_count}</span>
+              <span className="text-[11px] text-subtle font-body"><span aria-hidden="true">↺ {task.reschedule_count}</span><span className="sr-only">moved {task.reschedule_count} time{task.reschedule_count === 1 ? '' : 's'}</span></span>
             )}
           </div>
         </div>
