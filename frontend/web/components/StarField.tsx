@@ -139,5 +139,5 @@ export default function StarField() {
     }
   }, [motionOff])
 
-  return <canvas ref={canvasRef} id="star-canvas" />
+  return <canvas ref={canvasRef} id="star-canvas" aria-hidden="true" />
 }

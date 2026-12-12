@@ -52,7 +52,10 @@ export default function HabitTracker() {
         </motion.div>
       )}
 
-      <div className="relative h-2 bg-navy/6 rounded-full mb-6">
+      <p className="sr-only">
+        {`Day ${Math.min(streak, max)} of ${max}. Milestones reached: ${MILESTONES.filter(m => streak >= m).map(m => `${m} days`).join(', ') || 'none yet'}.`}
+      </p>
+      <div aria-hidden="true" className="relative h-2 bg-navy/6 rounded-full mb-6">
         <motion.div
           className="absolute left-0 top-0 h-full rounded-full"
           style={{ background: 'linear-gradient(90deg,#7EBF95,#6D8FD8)' }}

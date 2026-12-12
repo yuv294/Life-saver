@@ -27,7 +27,7 @@ function EnergyBar({ level, label, time }: { level: number; label: string; time:
           transition={{ duration: 0.8, ease: 'easeOut', delay: 0.1 }}
         />
       </div>
-      <span className="text-[11px] text-muted font-body w-16 flex-shrink-0">{label}</span>
+      <span className="text-[11px] text-muted font-body w-16 flex-shrink-0">{label}<span className="sr-only"> energy, {Math.round(level * 100)}%</span></span>
     </div>
   )
 }

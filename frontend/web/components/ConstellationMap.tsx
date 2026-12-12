@@ -195,6 +195,14 @@ export default function ConstellationMap({ tasks, width: widthProp = 600, height
     new Set(tasks.map(t => (t.skill_tags && t.skill_tags[0]) || 'general'))
   )
 
+  // Text version of the map for screen readers, built from the same tasks.
+  const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
+  const summary = `Skill map: ${plural(tasks.length, 'task')}, ${tasks.filter(t => t.status === 'completed').length} completed, across ${plural(skillsPresent.length, 'skill area')}. `
+    + skillsPresent.map(skill => {
+      const group = tasks.filter(t => ((t.skill_tags && t.skill_tags[0]) || 'general') === skill)
+      return `${skill}: ${group.filter(t => t.status === 'completed').length} of ${group.length} done`
+    }).join(', ') + '.'
+
   return (
     <div ref={wrapRef} className="glass-card p-5 overflow-hidden">
       <div className="flex items-center justify-between mb-4">
@@ -221,6 +229,8 @@ export default function ConstellationMap({ tasks, width: widthProp = 600, height
         <>
           <canvas
             ref={canvasRef}
+            role="img"
+            aria-label={summary}
             width={width}
             height={height}
             className="w-full rounded-2xl"

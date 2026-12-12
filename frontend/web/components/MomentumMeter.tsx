@@ -16,7 +16,7 @@ export default function MomentumMeter({ value, label = 'Momentum' }: Props) {
     <div className="glass-card p-6 flex flex-col items-center gap-3">
       <div className="text-xs font-medium text-subtle tracking-widest uppercase font-body">{label}</div>
       <div className="relative">
-        <svg width="130" height="130" className="-rotate-90">
+        <svg aria-hidden="true" width="130" height="130" className="-rotate-90">
           <circle cx="65" cy="65" r={r} fill="none" stroke="rgba(26,31,53,0.06)" strokeWidth="8" />
           <motion.circle
             cx="65" cy="65" r={r}
@@ -38,7 +38,7 @@ export default function MomentumMeter({ value, label = 'Momentum' }: Props) {
           >
             {value}
           </span>
-          <span className="text-[10px] text-subtle font-body uppercase tracking-wide mt-0.5">score</span>
+          <span className="text-[10px] text-subtle font-body uppercase tracking-wide mt-0.5">score<span className="sr-only"> out of 100</span></span>
         </div>
       </div>
       <p className="text-center text-[13px] text-muted font-body font-light leading-snug">
