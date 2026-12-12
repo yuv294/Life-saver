@@ -3,12 +3,14 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useAuth } from '@/lib/auth-context'
 import { useTheme } from '@/lib/theme-context'
+import { useMotionPref } from '@/lib/motion-context'
 import { motion } from 'framer-motion'
 import StreakFlame from './StreakFlame'
 
 export default function Nav({ onAdd }: { onAdd?: () => void }) {
   const { user, signIn, signOut, calendarConnected, connectCalendar } = useAuth()
   const { theme, toggle } = useTheme()
+  const { motionOff, systemReduced, toggle: toggleMotion } = useMotionPref()
   const path = usePathname()
 
   const links = [
@@ -66,6 +68,20 @@ export default function Nav({ onAdd }: { onAdd?: () => void }) {
             style={{ background: 'var(--btn-blue)' }}
           >
             <span aria-hidden="true">+</span> Add Task
+          </button>
+        )}
+
+        {/* Pause background motion (already off when the system asks for reduced motion) */}
+        {!systemReduced && (
+          <button onClick={toggleMotion}
+            className="w-9 h-9 card rounded-full flex items-center justify-center text-xs hover:scale-110 transition-transform"
+            style={{ color: 'var(--text)' }}
+            title={motionOff ? 'Play motion' : 'Pause motion'}
+            aria-label={motionOff ? 'Play motion' : 'Pause motion'}
+          >
+            <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+              {motionOff ? <path d="M2.5 1v10l8-5z" /> : <path d="M2 1h3v10H2zM7 1h3v10H7z" />}
+            </svg>
           </button>
         )}
 

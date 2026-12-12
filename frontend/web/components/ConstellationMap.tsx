@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef, useMemo, useState } from 'react'
 import { Task } from '@/lib/types'
+import { useMotionPref } from '@/lib/motion-context'
 
 interface Props {
   tasks: Task[]
@@ -34,6 +35,7 @@ function lighten([r, g, b]: [number, number, number], t: number): [number, numbe
 }
 
 export default function ConstellationMap({ tasks, width: widthProp = 600, height = 360 }: Props) {
+  const { motionOff } = useMotionPref()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
   // measure the container so the sky fills the available width and grows with it
@@ -183,11 +185,11 @@ export default function ConstellationMap({ tasks, width: widthProp = 600, height
         ctx.fill()
       }
 
-      raf = requestAnimationFrame(render)
+      if (!motionOff) raf = requestAnimationFrame(render)
     }
     render()
     return () => cancelAnimationFrame(raf)
-  }, [nodes, dust, width, height])
+  }, [nodes, dust, width, height, motionOff])
 
   const skillsPresent = Array.from(
     new Set(tasks.map(t => (t.skill_tags && t.skill_tags[0]) || 'general'))

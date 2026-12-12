@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { api } from '@/lib/api'
 import { useAuth } from '@/lib/auth-context'
+import { useMotionPref } from '@/lib/motion-context'
 import { EnergyWindow } from '@/lib/types'
 
 const COLOR: Record<string, string> = { peak: '#7EBF95', high: '#6D8FD8', medium: '#F5C96A', low: '#B8A9D4' }
@@ -20,6 +21,7 @@ function fmt(iso: string) {
 
 export default function EnergyNow() {
   const { token } = useAuth()
+  const { motionOff } = useMotionPref()
   const [now, setNow] = useState<EnergyWindow | null>(null)
   const [microBreak, setMicroBreak] = useState<EnergyWindow | null>(null)
 
@@ -48,8 +50,8 @@ export default function EnergyNow() {
     >
       <div className="relative flex-shrink-0">
         <motion.div
-          animate={{ scale: [1, 1.25, 1], opacity: [0.6, 0.2, 0.6] }}
-          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+          animate={motionOff ? { scale: 1, opacity: 0.4 } : { scale: [1, 1.25, 1], opacity: [0.6, 0.2, 0.6] }}
+          transition={motionOff ? { duration: 0 } : { duration: 2, repeat: Infinity, ease: 'easeInOut' }}
           className="absolute inset-0 rounded-full" style={{ background: col }}
         />
         <div className="relative w-3 h-3 rounded-full" style={{ background: col, boxShadow: `0 0 8px ${col}` }} />

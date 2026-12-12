@@ -3,9 +3,11 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { api } from '@/lib/api'
 import { useAuth } from '@/lib/auth-context'
+import { useMotionPref } from '@/lib/motion-context'
 
 export default function StreakFlame() {
   const { token } = useAuth()
+  const { motionOff } = useMotionPref()
   const [streak, setStreak] = useState<number>(0)
   const [recovery, setRecovery] = useState<number>(0)
 
@@ -27,8 +29,8 @@ export default function StreakFlame() {
       title={`${streak}-day streak · ${recovery} recovery day${recovery === 1 ? '' : 's'} left`}
     >
       <motion.span
-        animate={{ scale: [1, 1.18, 1] }}
-        transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+        animate={motionOff ? { scale: 1 } : { scale: [1, 1.18, 1] }}
+        transition={motionOff ? { duration: 0 } : { duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
         style={{ fontSize: 14 }}
       >
         🔥

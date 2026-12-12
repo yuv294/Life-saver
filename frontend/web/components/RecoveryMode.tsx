@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { api } from '@/lib/api'
 import { useAuth } from '@/lib/auth-context'
+import { useMotionPref } from '@/lib/motion-context'
 import { Task, isActive } from '@/lib/types'
 
 /** Pick the gentlest next action: an in-progress task, else the smallest do-first, else smallest. */
@@ -19,6 +20,7 @@ function pickOne(tasks: Task[]): Task | null {
 
 export default function RecoveryMode({ tasks, onExit, onUpdate }: { tasks: Task[]; onExit: () => void; onUpdate: () => void }) {
   const { token } = useAuth()
+  const { motionOff } = useMotionPref()
   const [done, setDone] = useState(false)
   const task = pickOne(tasks)
   const doneRef = useRef<HTMLDivElement>(null)
@@ -39,7 +41,7 @@ export default function RecoveryMode({ tasks, onExit, onUpdate }: { tasks: Task[
         className="w-full max-w-md text-center"
       >
         <motion.div
-          animate={{ scale: [1, 1.06, 1] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+          animate={motionOff ? { scale: 1 } : { scale: [1, 1.06, 1] }} transition={motionOff ? { duration: 0 } : { duration: 5, repeat: Infinity, ease: 'easeInOut' }}
           aria-hidden="true" className="text-5xl mb-6" style={{ filter: 'drop-shadow(0 0 20px rgba(184,169,212,0.5))' }}
         >
           🌙

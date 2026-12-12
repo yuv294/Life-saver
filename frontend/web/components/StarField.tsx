@@ -1,20 +1,26 @@
 'use client'
 import { useEffect, useRef } from 'react'
 import { useTheme } from '@/lib/theme-context'
+import { useMotionPref } from '@/lib/motion-context'
 
 interface Star { x: number; y: number; r: number; a: number; da: number; ds: number; px: number; py: number; pf: number }
 interface Shoot { x: number; y: number; a: number; active: boolean; angle: number }
 
 export default function StarField() {
   const { theme } = useTheme()
+  const { motionOff } = useMotionPref()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const themeRef = useRef(theme)
   const starsRef = useRef<Star[]>([])
   const shootRef = useRef<Shoot>({ x: 0, y: 0, a: 0, active: false, angle: -0.55 })
   const mouseRef = useRef({ x: 0, y: 0 })
   const rafRef = useRef<number>()
+  const redrawRef = useRef<() => void>()
 
-  useEffect(() => { themeRef.current = theme }, [theme])
+  useEffect(() => {
+    themeRef.current = theme
+    redrawRef.current?.()  // a still sky has no loop to pick up the new colours
+  }, [theme])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -25,6 +31,7 @@ export default function StarField() {
       canvas.width = window.innerWidth
       canvas.height = window.innerHeight
       buildStars()
+      if (motionOff) draw()
     }
 
     const buildStars = () => {
@@ -44,8 +51,9 @@ export default function StarField() {
       })
     }
 
+    let shootTimer: ReturnType<typeof setTimeout>
     const scheduleShooting = () => {
-      setTimeout(() => {
+      shootTimer = setTimeout(() => {
         const s = shootRef.current
         s.x = Math.random() * canvas.width * 0.7
         s.y = Math.random() * canvas.height * 0.35
@@ -108,22 +116,28 @@ export default function StarField() {
         }
       }
 
-      rafRef.current = requestAnimationFrame(draw)
+      if (!motionOff) rafRef.current = requestAnimationFrame(draw)
     }
 
     const onMouse = (e: MouseEvent) => { mouseRef.current = { x: e.clientX, y: e.clientY } }
     resize()
     window.addEventListener('resize', resize)
-    window.addEventListener('mousemove', onMouse)
-    scheduleShooting()
-    draw()
+    if (motionOff) {
+      redrawRef.current = draw
+    } else {
+      window.addEventListener('mousemove', onMouse)
+      scheduleShooting()
+      draw()
+    }
 
     return () => {
       window.removeEventListener('resize', resize)
       window.removeEventListener('mousemove', onMouse)
+      redrawRef.current = undefined
+      clearTimeout(shootTimer)
       if (rafRef.current) cancelAnimationFrame(rafRef.current)
     }
-  }, [])
+  }, [motionOff])
 
   return <canvas ref={canvasRef} id="star-canvas" />
 }
