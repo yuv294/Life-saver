@@ -6,6 +6,7 @@
 
 /* ── DARK THEME (default — night sky) ── */
 :root, [data-theme="dark"] {
+  color-scheme: dark;  /* native date icons and menus follow the theme */
   --bg:           #0A0F1E;
   --bg2:          #0E1628;
   --surface:      rgba(255, 255, 255, 0.055);
@@ -49,6 +50,7 @@
 
 /* ── LIGHT THEME (daytime sky) ── */
 [data-theme="light"] {
+  color-scheme: light;
   --bg:           #F0F6FF;
   --bg2:          #E8F2FF;
   --surface:      rgba(255, 255, 255, 0.82);
