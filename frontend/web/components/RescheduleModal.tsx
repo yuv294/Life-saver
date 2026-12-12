@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useId } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { api } from '@/lib/api'
 import { useAuth } from '@/lib/auth-context'
@@ -34,6 +34,7 @@ function dayLabel(iso: string) {
 
 export default function RescheduleModal({ task, open, onClose, onDone }: Props) {
   const { token } = useAuth()
+  const ids = useId()
   const [opts, setOpts] = useState<RescheduleOptions | null>(null)
   const [loading, setLoading] = useState(false)
   const [reason, setReason] = useState<string | null>(null)
@@ -130,8 +131,8 @@ export default function RescheduleModal({ task, open, onClose, onDone }: Props) 
                 </p>
 
                 {opts.requires_reason && (
-                  <div className="mb-4">
-                    <p className="text-[13px] text-muted font-body mb-2">
+                  <div className="mb-4" role="group" aria-labelledby={`${ids}-why`} aria-describedby={needReasonError ? `${ids}-err` : undefined}>
+                    <p id={`${ids}-why`} className="text-[13px] text-muted font-body mb-2">
                       You’ve moved this a few times — what’s getting in the way?
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -139,6 +140,7 @@ export default function RescheduleModal({ task, open, onClose, onDone }: Props) 
                         <button
                           key={r.key}
                           onClick={() => { setReason(r.key); setNeedReasonError(false) }}
+                          aria-pressed={reason === r.key}
                           className={`text-[12px] font-body px-3 py-1.5 rounded-full transition-all ${reason === r.key ? 'text-white' : 'text-muted glass-card'}`}
                           style={reason === r.key ? { background: 'var(--btn-blue)' } : {}}
                         >
@@ -147,7 +149,7 @@ export default function RescheduleModal({ task, open, onClose, onDone }: Props) 
                       ))}
                     </div>
                     {needReasonError && (
-                      <p className="text-[11px] text-ink-coral mt-1.5 font-body">Pick a reason to continue.</p>
+                      <p id={`${ids}-err`} role="alert" className="text-[11px] text-ink-coral mt-1.5 font-body">Pick a reason to continue.</p>
                     )}
                   </div>
                 )}

@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useId } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { api } from '@/lib/api'
 import { useAuth } from '@/lib/auth-context'
@@ -13,6 +13,7 @@ interface Props {
 
 export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
   const { token } = useAuth()
+  const ids = useId()
   const [form, setForm] = useState({
     title: '',
     description: '',
@@ -141,6 +142,7 @@ export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
                 <button
                   key={m}
                   onClick={() => setVoiceMode(m === 'voice')}
+                  aria-pressed={voiceMode === (m === 'voice')}
                   className={`flex-1 py-2 rounded-xl text-sm font-medium font-body transition-all duration-200 ${voiceMode === (m === 'voice') ? 'bg-[var(--surface-hover)] text-navy shadow-sm ring-1 ring-[var(--control-edge)]' : 'text-subtle hover:text-navy'}`}
                 >
                   <span aria-hidden="true">{m === 'text' ? '✍' : '🎤'}</span> {m === 'text' ? 'Type' : 'Voice'}
@@ -166,26 +168,35 @@ export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
+                <div>
+                <label htmlFor={`${ids}-title`} className="block text-[10px] uppercase tracking-widest text-subtle font-body mb-1">Task (required)</label>
                 <input
+                  id={`${ids}-title`}
                   className={inputClass}
-                  placeholder="What needs to happen? *"
+                  placeholder="What needs to happen?"
                   value={form.title}
                   onChange={set('title')}
                   required
                   autoFocus
                 />
+                </div>
+                <div>
+                <label htmlFor={`${ids}-details`} className="block text-[10px] uppercase tracking-widest text-subtle font-body mb-1">Details (optional)</label>
                 <textarea
+                  id={`${ids}-details`}
                   className={inputClass}
-                  placeholder="Any details? (optional)"
+                  placeholder="Any details?"
                   value={form.description}
                   onChange={set('description')}
                   rows={2}
                   style={{ resize: 'none' }}
                 />
+                </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[10px] uppercase tracking-widest text-subtle font-body mb-1">Deadline</label>
+                    <label htmlFor={`${ids}-deadline`} className="block text-[10px] uppercase tracking-widest text-subtle font-body mb-1">Deadline</label>
                     <input
+                      id={`${ids}-deadline`}
                       type="date"
                       className={inputClass}
                       value={form.deadline}
@@ -193,8 +204,10 @@ export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase tracking-widest text-subtle font-body mb-1">Est. hours</label>
+                    <label htmlFor={`${ids}-hours`} className="block text-[10px] uppercase tracking-widest text-subtle font-body mb-1">Est. hours</label>
                     <input
+                      id={`${ids}-hours`}
+                      aria-describedby={showHint ? `${ids}-hint` : undefined}
                       type="number"
                       inputMode="decimal"
                       className={inputClass}
@@ -207,8 +220,8 @@ export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-[10px] uppercase tracking-widest text-subtle font-body mb-1">Difficulty</label>
-                  <select className={inputClass} value={form.complexity} onChange={set('complexity')}>
+                  <label htmlFor={`${ids}-difficulty`} className="block text-[10px] uppercase tracking-widest text-subtle font-body mb-1">Difficulty</label>
+                  <select id={`${ids}-difficulty`} className={inputClass} value={form.complexity} onChange={set('complexity')}>
                     <option value="low">Easy</option>
                     <option value="medium">Medium</option>
                     <option value="high">Hard</option>
@@ -218,7 +231,7 @@ export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
                 {showHint && (
                   <div className="rounded-xl p-3 flex items-start gap-2" style={{ background: '#FBEFD6' }}>
                     <span aria-hidden="true" className="text-sm">📈</span>
-                    <p className="text-[12px] font-body leading-relaxed" style={{ color: '#46402A' }}>
+                    <p id={`${ids}-hint`} className="text-[12px] font-body leading-relaxed" style={{ color: '#46402A' }}>
                       You estimated {estNum}h. Your completed tasks run <b>{inflation}×</b> longer than planned —
                       consider <button type="button" onClick={() => setForm(f => ({ ...f, estimated_hours: String(suggested) }))} className="font-bold underline" style={{ color: '#8A5A00' }}>~{suggested}h</button>.
                     </p>
@@ -226,8 +239,8 @@ export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
                 )}
 
                 {existing.length > 0 && (
-                  <div>
-                    <p className="text-[11px] uppercase tracking-widest text-subtle font-body mb-2">
+                  <div role="group" aria-labelledby={`${ids}-deps`}>
+                    <p id={`${ids}-deps`} className="text-[11px] uppercase tracking-widest text-subtle font-body mb-2">
                       Depends on <span className="text-subtle normal-case tracking-normal">(blocks this task until done)</span>
                     </p>
                     <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto">
@@ -236,6 +249,7 @@ export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
                           type="button"
                           key={t.id}
                           onClick={() => toggleDep(t.id)}
+                          aria-pressed={dependsOn.includes(t.id)}
                           className={`text-[12px] font-body px-2.5 py-1 rounded-full transition-all ${dependsOn.includes(t.id) ? 'text-white' : 'text-muted glass-card'}`}
                           style={dependsOn.includes(t.id) ? { background: 'var(--btn-blue)' } : {}}
                           title={t.title}

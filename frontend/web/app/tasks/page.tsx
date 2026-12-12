@@ -158,11 +158,12 @@ export default function TasksPage() {
           )}
 
           {/* Filters */}
-          <div className="flex gap-2 mb-6 overflow-x-auto pb-1">
+          <div role="group" aria-label="Filter tasks" className="flex gap-2 mb-6 overflow-x-auto pb-1">
             {FILTERS.map(f => (
               <button
                 key={f.key}
                 onClick={() => setFilter(f.key)}
+                aria-pressed={filter === f.key}
                 className={`flex-shrink-0 px-4 py-1.5 rounded-2xl text-sm font-medium font-body transition-all duration-200 ${filter === f.key ? 'text-white' : 'text-muted hover:text-navy glass-card'}`}
                 style={filter === f.key ? {
                   background: 'var(--btn-blue)',

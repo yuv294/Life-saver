@@ -56,6 +56,7 @@ export default function ProcrastinationInsight({ taskId, onStartFirstStep }: Pro
     <div className="mt-3 pt-3 border-t border-navy/5">
       <button
         onClick={analyze}
+        aria-expanded={open}
         className="text-[11px] font-body text-ink-blue hover:text-navy transition-colors flex items-center gap-1.5"
       >
         <span aria-hidden="true">🧭</span>

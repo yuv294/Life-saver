@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useState, useId } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { api } from '@/lib/api'
 import { useAuth } from '@/lib/auth-context'
@@ -10,6 +10,7 @@ interface Props {
 
 export default function ContextSave({ taskId }: Props) {
   const { token } = useAuth()
+  const noteId = useId()
   const [open, setOpen] = useState(false)
   const [breadcrumb, setBreadcrumb] = useState<string | null>(null)
   const [savedAt, setSavedAt] = useState<string | null>(null)
@@ -50,6 +51,7 @@ export default function ContextSave({ taskId }: Props) {
     <div className="mt-2">
       <button
         onClick={toggle}
+        aria-expanded={open}
         className="text-[11px] font-body text-subtle hover:text-navy transition-colors flex items-center gap-1.5"
       >
         <span aria-hidden="true">⏸️</span>
@@ -85,11 +87,13 @@ export default function ContextSave({ taskId }: Props) {
               )}
 
               <div>
+                <label htmlFor={noteId} className="block text-[10px] uppercase tracking-widest text-subtle font-body mb-1">10-second brain dump</label>
                 <textarea
+                  id={noteId}
                   value={dump}
                   onChange={(e) => setDump(e.target.value)}
                   rows={2}
-                  placeholder="10-second brain dump: what's done, what you're thinking, what's next…"
+                  placeholder="What's done, what you're thinking, what's next…"
                   className="w-full px-3 py-2 rounded-xl border border-[var(--control-edge)] bg-[var(--field-bg)] text-navy placeholder:text-subtle text-[12.5px] font-body focus:outline-none focus:border-night-blue/40 transition-all"
                   style={{ resize: 'none' }}
                 />

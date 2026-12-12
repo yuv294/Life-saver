@@ -39,7 +39,7 @@ export default function CascadeBadge({ taskId, severity }: Props) {
 
   return (
     <div className="mt-3 pt-3 border-t border-navy/5">
-      <button onClick={toggle} className="flex items-center gap-1.5 text-left">
+      <button onClick={toggle} aria-expanded={open} className="flex items-center gap-1.5 text-left">
         <span aria-hidden="true" className="text-[11px]">🌊</span>
         <span className="text-[11px] text-subtle font-body hover:text-navy transition-colors">
           Delays {severity} other task{severity === 1 ? '' : 's'}

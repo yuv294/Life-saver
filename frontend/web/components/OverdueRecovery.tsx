@@ -33,7 +33,7 @@ export default function OverdueRecovery() {
       className="glass-card p-5"
       style={{ borderLeft: '3px solid #E08A76' }}
     >
-      <button onClick={() => setOpen(o => !o)} className="w-full flex items-center gap-2 text-left">
+      <button onClick={() => setOpen(o => !o)} aria-expanded={open} className="w-full flex items-center gap-2 text-left">
         <span aria-hidden="true">⚠️</span>
         <div className="flex-1 min-w-0">
           <p className="text-[13px] font-medium text-navy font-body">
