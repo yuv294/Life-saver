@@ -6,8 +6,11 @@ type ToastType = 'success' | 'error' | 'info'
 interface ToastItem { id: number; msg: string; type: ToastType }
 
 const ToastCtx = createContext<{
+  /** Show a message on screen, and have screen readers read it. */
   toast: (msg: string, type?: ToastType) => void
-}>({ toast: () => {} })
+  /** Read a message to screen readers only, for changes sighted users can already see. */
+  announce: (msg: string) => void
+}>({ toast: () => {}, announce: () => {} })
 
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<ToastItem[]>([])
@@ -19,6 +22,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     setTimeout(() => setItems(p => p.filter(i => i.id !== id)), 4000)
   }, [])
 
+  const [spoken, setSpoken] = useState('')
+  const announce = useCallback((msg: string) => {
+    setSpoken('')  // clear first, so repeating the same message is read again
+    setTimeout(() => setSpoken(msg), 100)
+  }, [])
+
   const colors: Record<ToastType, string> = {
     success: 'var(--sage)',
     error:   'var(--coral)',
@@ -26,9 +35,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <ToastCtx.Provider value={{ toast }}>
+    <ToastCtx.Provider value={{ toast, announce }}>
       {children}
-      <div className="fixed bottom-6 left-6 z-50 flex flex-col gap-2 pointer-events-none">
+      <div role="status" aria-live="polite" className="sr-only">{spoken}</div>
+      <div role="status" aria-live="polite" className="fixed bottom-6 left-6 z-50 flex flex-col gap-2 pointer-events-none">
         <AnimatePresence>
           {items.map(i => (
             <motion.div

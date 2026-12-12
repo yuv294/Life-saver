@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { Task, quadrantInfo, skillColor } from '@/lib/types'
 import { api } from '@/lib/api'
 import { useAuth } from '@/lib/auth-context'
+import { useToast } from './Toast'
 import ProcrastinationInsight from './ProcrastinationInsight'
 import ContextSave from './ContextSave'
 import RescheduleModal from './RescheduleModal'
@@ -24,6 +25,7 @@ interface Props {
 
 export default function TaskCard({ task, onUpdate, compact = false }: Props) {
   const { token } = useAuth()
+  const { announce } = useToast()
   const q = quadrantInfo(task.eisenhower_quadrant)
   const [reschedOpen, setReschedOpen] = useState(false)
   const [celebrating, setCelebrating] = useState(false)
@@ -44,6 +46,7 @@ export default function TaskCard({ task, onUpdate, compact = false }: Props) {
     try {
       await api.completeTask(token, task.id)
       justCompleted.current = true
+      announce(`Task completed: ${task.title}`)
       setCelebrating(true)  // burst plays, then refreshes via onDone
     } catch {}
   }

@@ -207,9 +207,9 @@ export default function ConstellationMap({ tasks, width: widthProp = 600, height
     <div ref={wrapRef} className="glass-card p-5 overflow-hidden">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className="text-[15px] font-bold text-navy font-display" style={{ fontFamily: 'Fraunces, serif' }}>
+          <h2 className="text-[15px] font-bold text-navy font-display" style={{ fontFamily: 'Fraunces, serif' }}>
             Your skill sky
-          </h3>
+          </h2>
           <p className="text-[11px] text-subtle font-body mt-0.5">
             Every task is a star, grouped into a constellation by skill. Finished ones shine bright; the rest glow faintly.
           </p>

@@ -7,19 +7,19 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
 
   if (loading) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center">
+      <main id="main" tabIndex={-1} className="min-h-[60vh] flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
           <div className="w-10 h-10 rounded-full border-2 anim-spin"
             style={{ borderColor: 'var(--border)', borderTopColor: 'var(--blue)' }} />
-          <p className="text-sm" style={{ color: 'var(--text-faint)' }}>loading your sky…</p>
+          <p role="status" className="text-sm" style={{ color: 'var(--text-faint)' }}>loading your sky…</p>
         </div>
-      </div>
+      </main>
     )
   }
 
   if (!user) {
     return (
-      <div className="min-h-[75vh] flex items-center justify-center px-6">
+      <main id="main" tabIndex={-1} className="min-h-[75vh] flex items-center justify-center px-6">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
@@ -60,7 +60,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
           </button>
           <p className="text-xs mt-4" style={{ color: 'var(--text-faint)' }}>Your tasks are yours. Always private.</p>
         </motion.div>
-      </div>
+      </main>
     )
   }
 

@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import Dialog from './Dialog'
 import { api } from '@/lib/api'
 import { useAuth } from '@/lib/auth-context'
+import { useToast } from './Toast'
 import { Task, isActive } from '@/lib/types'
 
 interface Props {
@@ -14,6 +15,7 @@ interface Props {
 
 export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
   const { token } = useAuth()
+  const { announce } = useToast()
   const ids = useId()
   const [form, setForm] = useState({
     title: '',
@@ -61,6 +63,7 @@ export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
         complexity: form.complexity,
         depends_on: dependsOn,
       })
+      announce(`Task added: ${form.title.trim()}`)
       setForm({ title: '', description: '', deadline: '', estimated_hours: '1', complexity: 'medium' })
       setDependsOn([])
       onCreated()

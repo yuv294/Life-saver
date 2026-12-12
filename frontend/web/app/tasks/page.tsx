@@ -89,7 +89,7 @@ export default function TasksPage() {
     <div className="min-h-screen">
       <Nav />
       <AuthGate>
-        <main className="max-w-3xl mx-auto px-6 pb-24">
+        <main id="main" tabIndex={-1} className="max-w-3xl mx-auto px-6 pb-24">
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -126,7 +126,7 @@ export default function TasksPage() {
             >
               <div className="flex items-center gap-2 mb-3">
                 <span aria-hidden="true">🌊</span>
-                <span className="text-sm font-medium text-navy font-body">Backlog health: {auditResult.health_score}/100</span>
+                <h2 className="text-sm font-medium text-navy font-body">Backlog health: {auditResult.health_score}/100</h2>
               </div>
               <div className="space-y-3">
                 {auditResult.candidates.slice(0, 5).map((c: any) => (
@@ -177,7 +177,8 @@ export default function TasksPage() {
 
           {/* Task groups */}
           {loading && tasks.length === 0 ? (
-            <div className="flex justify-center py-16">
+            <div role="status" className="flex justify-center py-16">
+              <span className="sr-only">Loading tasks</span>
               <div className="w-8 h-8 rounded-full border-2 border-night-blue/20 border-t-night-blue animate-spin" />
             </div>
           ) : filtered.length === 0 ? (
@@ -196,11 +197,11 @@ export default function TasksPage() {
                 >
                   <div className="flex items-center gap-2 mb-3">
                     <div className="constellation-dot" style={{ width: 5, height: 5 }} />
-                    <span className="text-xs font-medium text-subtle tracking-widest uppercase font-body">
+                    <h2 className="text-xs font-medium text-subtle tracking-widest uppercase font-body">
                       {cluster}
-                    </span>
+                    </h2>
                     <div className="h-px flex-1 bg-navy/5" />
-                    <span className="text-[10px] text-subtle font-body">{clusterTasks.length}</span>
+                    <span className="text-[10px] text-subtle font-body">{clusterTasks.length}<span className="sr-only"> task{clusterTasks.length === 1 ? '' : 's'}</span></span>
                   </div>
                   <div className="space-y-3">
                     {clusterTasks.map(t => (
@@ -211,7 +212,6 @@ export default function TasksPage() {
               ))}
             </div>
           )}
-        </main>
 
         <motion.button
           initial={{ scale: 0 }}
@@ -229,6 +229,7 @@ export default function TasksPage() {
         >
           <span aria-hidden="true">+</span>
         </motion.button>
+        </main>
 
         <CreateTaskModal open={createOpen} onClose={() => setCreateOpen(false)} onCreated={load} />
       </AuthGate>

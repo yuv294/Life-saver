@@ -72,7 +72,7 @@ export default function ProcrastinationInsight({ taskId, onStartFirstStep }: Pro
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <div className="mt-3">
+            <div role="status" className="mt-3">
               {loading ? (
                 <div className="flex items-center gap-2 text-subtle text-[12px] font-body py-2">
                   <div className="w-3 h-3 rounded-full border border-night-blue/30 border-t-night-blue animate-spin" />

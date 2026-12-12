@@ -28,9 +28,9 @@ export default function PlanningAccuracyCard() {
       <div className="flex items-center gap-2 mb-4">
         <span aria-hidden="true" className="text-base">📐</span>
         <div>
-          <h3 className="text-[15px] font-bold text-navy" style={{ fontFamily: 'Fraunces, serif' }}>
+          <h2 className="text-[15px] font-bold text-navy" style={{ fontFamily: 'Fraunces, serif' }}>
             Planning accuracy
-          </h3>
+          </h2>
           <p className="text-[11px] text-subtle font-body mt-0.5">Estimate vs. reality</p>
         </div>
       </div>

@@ -3,6 +3,7 @@ import { useState, useEffect, useCallback, useId } from 'react'
 import Dialog from './Dialog'
 import { api } from '@/lib/api'
 import { useAuth } from '@/lib/auth-context'
+import { useToast } from './Toast'
 import { Task, RescheduleOptions, RescheduleWindow } from '@/lib/types'
 
 interface Props {
@@ -34,6 +35,7 @@ function dayLabel(iso: string) {
 
 export default function RescheduleModal({ task, open, onClose, onDone }: Props) {
   const { token } = useAuth()
+  const { announce } = useToast()
   const ids = useId()
   const [opts, setOpts] = useState<RescheduleOptions | null>(null)
   const [loading, setLoading] = useState(false)
@@ -61,6 +63,7 @@ export default function RescheduleModal({ task, open, onClose, onDone }: Props) 
     setApplying(true)
     try {
       await api.rescheduleTask(token, task.id, w.start, reason ?? undefined)
+      announce(`${task.title} moved to ${dayLabel(w.start)}`)
       onDone()
       onClose()
     } catch {

@@ -65,7 +65,7 @@ export default function JourneyPage() {
     <div className="min-h-screen">
       <Nav />
       <AuthGate>
-        <main className="max-w-5xl mx-auto px-6 pb-24">
+        <main id="main" tabIndex={-1} className="max-w-5xl mx-auto px-6 pb-24">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -108,7 +108,7 @@ export default function JourneyPage() {
               transition={{ delay: 0.2, duration: 0.55 }}
               className="glass-card p-6"
             >
-              <div className="text-xs font-medium text-subtle tracking-widest uppercase font-body mb-5">Numbers</div>
+              <h2 className="text-xs font-medium text-subtle tracking-widest uppercase font-body mb-5">Numbers</h2>
               {[
                 { label: 'Wins (done)', value: doneTasks.length, icon: '✦', color: 'var(--ink-amber)' },
                 { label: 'In motion', value: tasks.filter(t => t.status !== 'completed' && t.status !== 'abandoned').length, icon: '○', color: 'var(--ink-blue)' },
@@ -156,9 +156,9 @@ export default function JourneyPage() {
                 <div className="flex items-center gap-2 mb-5">
                   <span aria-hidden="true" className="text-base">⚡</span>
                   <div>
-                    <h3 className="text-[15px] font-bold text-navy font-display" style={{ fontFamily: 'Fraunces, serif' }}>
+                    <h2 className="text-[15px] font-bold text-navy font-display" style={{ fontFamily: 'Fraunces, serif' }}>
                       Energy forecast
-                    </h3>
+                    </h2>
                     <p className="text-[11px] text-subtle font-body mt-0.5">Next 8 hours based on your patterns</p>
                   </div>
                 </div>
@@ -185,9 +185,9 @@ export default function JourneyPage() {
               <div className="glass-card p-6">
                 <div className="flex items-center gap-2 mb-4">
                   <span aria-hidden="true" className="text-base">🌟</span>
-                  <h3 className="text-[15px] font-bold text-navy" style={{ fontFamily: 'Fraunces, serif' }}>
+                  <h2 className="text-[15px] font-bold text-navy" style={{ fontFamily: 'Fraunces, serif' }}>
                     Wins wall
-                  </h3>
+                  </h2>
                 </div>
                 {wins.length === 0 ? (
                   <p className="text-subtle text-sm font-body text-center py-6">

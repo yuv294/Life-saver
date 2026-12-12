@@ -24,9 +24,9 @@ export default function SkillClusters() {
     <div>
       <div className="flex items-center gap-2 mb-3">
         <span aria-hidden="true" className="text-base">◈</span>
-        <span className="text-xs font-medium text-subtle tracking-widest uppercase font-body">
+        <h2 className="text-xs font-medium text-subtle tracking-widest uppercase font-body">
           Cognitive sessions — batch by skill
-        </span>
+        </h2>
       </div>
       <div role="group" aria-label="Sessions by skill" tabIndex={0} className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1 rounded-2xl">
         {clusters.map((c, i) => {

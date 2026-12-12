@@ -26,9 +26,9 @@ export default function HabitTracker() {
       <div className="flex items-center justify-between mb-5">
         <div className="flex items-center gap-2">
           <span aria-hidden="true" className="text-base">{graduated ? '🌟' : '🌱'}</span>
-          <h3 className="text-[15px] font-bold text-navy" style={{ fontFamily: 'Fraunces, serif' }}>
+          <h2 className="text-[15px] font-bold text-navy" style={{ fontFamily: 'Fraunces, serif' }}>
             {graduated ? 'Journey complete' : '21 / 90 journey'}
-          </h3>
+          </h2>
         </div>
         <span className="text-[12px] text-subtle font-body">
           {graduated ? '90 days' : `${streak} day${streak === 1 ? '' : 's'}${next ? ` · ${next - streak} to ${LABELS[next]}` : ''}`}

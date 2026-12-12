@@ -34,7 +34,7 @@ export default function RecoveryMode({ tasks, onExit, onUpdate }: { tasks: Task[
   }
 
   return (
-    <div className="min-h-[78vh] flex items-center justify-center px-6">
+    <main id="main" tabIndex={-1} className="min-h-[78vh] flex items-center justify-center px-6">
       <motion.div
         initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -88,6 +88,6 @@ export default function RecoveryMode({ tasks, onExit, onUpdate }: { tasks: Task[
           <span aria-hidden="true">←</span> Back to full view
         </button>
       </motion.div>
-    </div>
+    </main>
   )
 }

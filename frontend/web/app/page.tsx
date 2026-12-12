@@ -69,7 +69,7 @@ export default function Home() {
           <RecoveryMode tasks={tasks} onExit={() => setRecoveryMode(false)} onUpdate={load} />
         ) : (
         <>
-        <main className="max-w-5xl mx-auto px-6 pb-20">
+        <main id="main" tabIndex={-1} className="max-w-5xl mx-auto px-6 pb-20">
           {/* Hero line */}
           <motion.div {...stagger(0)} className="mb-8 mt-6">
             <div className="flex items-center justify-between gap-3">
@@ -82,20 +82,10 @@ export default function Home() {
                 <span aria-hidden="true">🌙</span> Recovery mode
               </button>
             </div>
-            <div className="flex items-baseline gap-3">
-              <h1
-                className="text-5xl font-bold text-navy leading-none"
-                style={{ fontFamily: 'Fraunces, serif' }}
-              >
-                Today's
-              </h1>
-              <span
-                className="text-5xl font-light italic text-ink-blue leading-none"
-                style={{ fontFamily: 'Fraunces, serif' }}
-              >
-                little wins
-              </span>
-            </div>
+            <h1 className="flex items-baseline gap-3 text-5xl leading-none" style={{ fontFamily: 'Fraunces, serif' }}>
+              <span className="font-bold text-navy">Today's</span>{' '}
+              <span className="font-light italic text-ink-blue">little wins</span>
+            </h1>
             <p className="text-subtle text-sm font-body mt-2 font-light">{today}</p>
           </motion.div>
 
@@ -120,7 +110,7 @@ export default function Home() {
                 <motion.div {...stagger(2)} className="glass-card p-5">
                   <div className="flex items-center gap-2 mb-3">
                     <span aria-hidden="true" className="text-base">⭐</span>
-                    <span className="text-xs font-medium text-subtle tracking-widest uppercase font-body">Best next session</span>
+                    <h2 className="text-xs font-medium text-subtle tracking-widest uppercase font-body">Best next session</h2>
                   </div>
                   <p className="text-navy font-medium font-body text-[15px]">
                     Work on <span className="text-ink-blue">{nextSession.cluster.name}</span> — {nextSession.cluster.task_ids?.length || 0} task{(nextSession.cluster.task_ids?.length || 0) === 1 ? '' : 's'} ready
@@ -141,7 +131,7 @@ export default function Home() {
                 <div>
                   <motion.div {...stagger(3)} className="flex items-center gap-2 mb-3">
                     <div className="w-1.5 h-1.5 rounded-full bg-sage" style={{ boxShadow: '0 0 6px rgba(126,191,149,0.6)' }} />
-                    <span className="text-xs font-medium text-subtle tracking-widest uppercase font-body">Start here</span>
+                    <h2 className="text-xs font-medium text-subtle tracking-widest uppercase font-body">Start here</h2>
                   </motion.div>
                   <div className="flex flex-col gap-3">
                     {doFirst.map((t, i) => (
@@ -158,7 +148,7 @@ export default function Home() {
                 <div>
                   <motion.div {...stagger(7)} className="flex items-center gap-2 mb-3">
                     <div className="constellation-dot" style={{ width: 5, height: 5 }} />
-                    <span className="text-xs font-medium text-subtle tracking-widest uppercase font-body">In orbit</span>
+                    <h2 className="text-xs font-medium text-subtle tracking-widest uppercase font-body">In orbit</h2>
                   </motion.div>
                   <div className="flex flex-col gap-3">
                     {rest.map((t, i) => (
@@ -173,9 +163,9 @@ export default function Home() {
               {pending.length === 0 && !loading && (
                 <motion.div {...stagger(2)} className="glass-card p-10 text-center">
                   <div aria-hidden="true" className="text-4xl mb-3">✨</div>
-                  <h3 className="text-lg font-bold text-navy mb-1" style={{ fontFamily: 'Fraunces, serif' }}>
+                  <h2 className="text-lg font-bold text-navy mb-1" style={{ fontFamily: 'Fraunces, serif' }}>
                     Sky is clear
-                  </h3>
+                  </h2>
                   <p className="text-subtle text-sm font-body font-light">Add your first task below</p>
                 </motion.div>
               )}
@@ -189,7 +179,7 @@ export default function Home() {
 
               {/* Stats card */}
               <motion.div {...stagger(3)} className="glass-card p-5">
-                <div className="text-xs font-medium text-subtle tracking-widest uppercase font-body mb-4">Overview</div>
+                <h2 className="text-xs font-medium text-subtle tracking-widest uppercase font-body mb-4">Overview</h2>
                 {[
                   { label: 'Pending', value: pending.length, color: 'var(--ink-blue)' },
                   { label: 'Completed', value: done.length, color: 'var(--ink-sage)' },
@@ -215,7 +205,6 @@ export default function Home() {
               </motion.div>
             </div>
           </div>
-        </main>
 
         {/* FAB */}
         <motion.button
@@ -235,6 +224,7 @@ export default function Home() {
         >
           <span aria-hidden="true">+</span>
         </motion.button>
+        </main>
 
         <CreateTaskModal
           open={createOpen}

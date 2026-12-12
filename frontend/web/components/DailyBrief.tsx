@@ -90,9 +90,10 @@ export default function DailyBrief() {
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <div className="mt-5 pt-5 border-t border-navy/8">
+            <div role="status" className="mt-5 pt-5 border-t border-navy/8">
               {loading ? (
                 <div className="flex gap-1.5 py-2">
+                  <span className="sr-only">Writing your brief</span>
                   {[0, 1, 2].map((i) => (
                     <div
                       key={i}

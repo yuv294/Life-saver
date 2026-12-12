@@ -101,6 +101,16 @@ html, body {
 /* containers that only receive focus from script or the skip link */
 main:focus, [role="dialog"]:focus { outline: none; }
 
+/* ── Skip link: the first Tab stop, visible only while focused ── */
+.skip-link {
+  position: fixed; top: 12px; left: 12px; z-index: 60;
+  padding: 10px 16px; border-radius: 12px;
+  background: var(--bg2); color: var(--text);
+  border: 1px solid var(--control-edge);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
 #star-canvas {
   position: fixed;
   top: 0; left: 0;
