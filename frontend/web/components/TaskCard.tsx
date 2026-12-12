@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { Task, quadrantInfo, skillColor } from '@/lib/types'
 import { api } from '@/lib/api'
@@ -27,11 +27,23 @@ export default function TaskCard({ task, onUpdate, compact = false }: Props) {
   const q = quadrantInfo(task.eisenhower_quadrant)
   const [reschedOpen, setReschedOpen] = useState(false)
   const [celebrating, setCelebrating] = useState(false)
+  const isComplete = task.status === 'completed'
+
+  // Completing a task can remove its card from the list, and keyboard focus with it.
+  // Send focus to the page content so the user isn't thrown back to the top.
+  const justCompleted = useRef(false)
+  useEffect(() => () => {
+    if (!justCompleted.current) return
+    requestAnimationFrame(() => {
+      if (document.activeElement === document.body) document.getElementById('main')?.focus({ preventScroll: true })
+    })
+  }, [])
 
   const handleComplete = async () => {
-    if (!token || celebrating) return
+    if (!token || celebrating || isComplete) return
     try {
       await api.completeTask(token, task.id)
+      justCompleted.current = true
       setCelebrating(true)  // burst plays, then refreshes via onDone
     } catch {}
   }

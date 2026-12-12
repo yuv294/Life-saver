@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { api } from '@/lib/api'
 import { useAuth } from '@/lib/auth-context'
@@ -21,6 +21,10 @@ export default function RecoveryMode({ tasks, onExit, onUpdate }: { tasks: Task[
   const { token } = useAuth()
   const [done, setDone] = useState(false)
   const task = pickOne(tasks)
+  const doneRef = useRef<HTMLDivElement>(null)
+
+  // the "I did this one" button is replaced by this message, so move focus to it
+  useEffect(() => { if (done) doneRef.current?.focus() }, [done])
 
   const complete = async () => {
     if (!token || !task) return
@@ -48,7 +52,7 @@ export default function RecoveryMode({ tasks, onExit, onUpdate }: { tasks: Task[
         </p>
 
         {done || !task ? (
-          <div className="card p-10" style={{ background: 'linear-gradient(135deg, rgba(126,191,149,0.12), rgba(184,169,212,0.12))' }}>
+          <div ref={doneRef} tabIndex={-1} className="card p-10" style={{ background: 'linear-gradient(135deg, rgba(126,191,149,0.12), rgba(184,169,212,0.12))' }}>
             <div aria-hidden="true" className="text-4xl mb-3">{done ? '✨' : '🫧'}</div>
             <p className="text-lg font-body" style={{ color: 'var(--text)' }}>
               {done ? "That's enough. Be proud of that." : "Nothing needs you right now. Rest."}
