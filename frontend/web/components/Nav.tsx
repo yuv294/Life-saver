@@ -99,15 +99,15 @@ export default function Nav({ onAdd }: { onAdd?: () => void }) {
           <button onClick={signOut} className="flex items-center gap-2 text-sm transition-colors"
             style={{ color: 'var(--text-muted)' }}
             title="Sign out"
-            aria-label={`${user.displayName?.split(' ')[0] ?? 'Account'}: sign out`}
           >
             {user.photoURL
               ? <img src={user.photoURL} alt="" className="w-7 h-7 rounded-full" />
-              : <div className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold"
+              : <div aria-hidden="true" className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold"
                   style={{ background: 'var(--btn-blue)', color: '#fff' }}
                 >{user.displayName?.[0] ?? '?'}</div>
             }
             <span className="hidden sm:inline font-medium">{user.displayName?.split(' ')[0]}</span>
+            <span className="sr-only">Sign out</span>
           </button>
         ) : (
           <button onClick={signIn} className="text-sm font-semibold transition-colors"
