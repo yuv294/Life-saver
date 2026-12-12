@@ -6,8 +6,11 @@ type ToastType = 'success' | 'error' | 'info'
 interface ToastItem { id: number; msg: string; type: ToastType }
 
 const ToastCtx = createContext<{
+  /** Show a message on screen, and have screen readers read it. */
   toast: (msg: string, type?: ToastType) => void
-}>({ toast: () => {} })
+  /** Read a message to screen readers only, for changes sighted users can already see. */
+  announce: (msg: string) => void
+}>({ toast: () => {}, announce: () => {} })
 
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<ToastItem[]>([])
@@ -19,16 +22,24 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     setTimeout(() => setItems(p => p.filter(i => i.id !== id)), 4000)
   }, [])
 
+  const [spoken, setSpoken] = useState('')
+  const announce = useCallback((msg: string) => {
+    setSpoken('')  // clear first, so repeating the same message is read again
+    setTimeout(() => setSpoken(msg), 100)
+  }, [])
+
+  const icons: Record<ToastType, string> = { success: '✓', error: '!', info: 'i' }
   const colors: Record<ToastType, string> = {
-    success: 'var(--sage)',
-    error:   'var(--coral)',
-    info:    'var(--blue)',
+    success: 'var(--ink-sage)',
+    error:   'var(--ink-coral)',
+    info:    'var(--ink-blue)',
   }
 
   return (
-    <ToastCtx.Provider value={{ toast }}>
+    <ToastCtx.Provider value={{ toast, announce }}>
       {children}
-      <div className="fixed bottom-6 left-6 z-50 flex flex-col gap-2 pointer-events-none">
+      <div role="status" aria-live="polite" className="sr-only">{spoken}</div>
+      <div role="status" aria-live="polite" className="fixed bottom-6 left-6 z-50 flex flex-col gap-2 pointer-events-none">
         <AnimatePresence>
           {items.map(i => (
             <motion.div
@@ -39,8 +50,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               transition={{ duration: 0.25 }}
               className="pointer-events-auto card px-4 py-3 flex items-center gap-3 max-w-xs"
             >
-              <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: colors[i.type] }} />
-              <span className="text-sm" style={{ color: 'var(--text)' }}>{i.msg}</span>
+              <span aria-hidden="true" className="text-sm font-bold flex-shrink-0" style={{ color: colors[i.type] }}>{icons[i.type]}</span>
+              <span className="text-sm" style={{ color: 'var(--text)' }}>{i.type === 'error' && <span className="sr-only">Error: </span>}{i.msg}</span>
             </motion.div>
           ))}
         </AnimatePresence>

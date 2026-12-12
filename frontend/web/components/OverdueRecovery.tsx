@@ -33,15 +33,15 @@ export default function OverdueRecovery() {
       className="glass-card p-5"
       style={{ borderLeft: '3px solid #E08A76' }}
     >
-      <button onClick={() => setOpen(o => !o)} className="w-full flex items-center gap-2 text-left">
-        <span>⚠️</span>
+      <button onClick={() => setOpen(o => !o)} aria-expanded={open} className="w-full flex items-center gap-2 text-left">
+        <span aria-hidden="true">⚠️</span>
         <div className="flex-1 min-w-0">
           <p className="text-[13px] font-medium text-navy font-body">
             “{plan.task_title}” is {plan.days_overdue} day{plan.days_overdue === 1 ? '' : 's'} overdue
           </p>
-          <p className="text-[12px] text-navy/50 font-body">Tap for a recovery plan{plan.critical_path_affected ? ' · on critical path' : ''}</p>
+          <p className="text-[12px] text-muted font-body">Tap for a recovery plan{plan.critical_path_affected ? ' · on critical path' : ''}</p>
         </div>
-        <span className="text-navy/30 text-xs">{open ? '▲' : '▼'}</span>
+        <span aria-hidden="true" className="text-subtle text-xs">{open ? '▲' : '▼'}</span>
       </button>
 
       <AnimatePresence>
@@ -53,19 +53,19 @@ export default function OverdueRecovery() {
             <div className="mt-3 pt-3 border-t border-navy/8 space-y-2.5">
               <p className="text-[12.5px] text-navy/70 font-body leading-relaxed">{plan.summary}</p>
               <div>
-                <p className="text-[10px] uppercase tracking-widest text-navy/35 font-body mb-1">Re-sequence</p>
+                <p className="text-[10px] uppercase tracking-widest text-subtle font-body mb-1">Re-sequence</p>
                 <ol className="space-y-1">
                   {plan.reorder.map((step, i) => (
                     <li key={i} className="flex gap-2 text-[12.5px] text-navy/70 font-body">
-                      <span className="text-night-blue font-medium">{i + 1}.</span> {step}
+                      <span className="text-ink-blue font-medium">{i + 1}.</span> {step}
                     </li>
                   ))}
                 </ol>
               </div>
               {plan.deprioritize && (
                 <div className="rounded-xl p-2.5" style={{ background: 'rgba(232,160,144,0.12)' }}>
-                  <p className="text-[10px] uppercase tracking-widest font-body mb-0.5" style={{ color: '#C55A5A' }}>Make room</p>
-                  <p className="text-[12px] text-navy/65 font-body">{plan.deprioritize}</p>
+                  <p className="text-[10px] uppercase tracking-widest font-body mb-0.5" style={{ color: 'var(--ink-coral)' }}>Make room</p>
+                  <p className="text-[12px] text-muted font-body">{plan.deprioritize}</p>
                 </div>
               )}
             </div>

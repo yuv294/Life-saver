@@ -25,13 +25,13 @@ export default function HabitTracker() {
     <div className="glass-card p-6">
       <div className="flex items-center justify-between mb-5">
         <div className="flex items-center gap-2">
-          <span className="text-base">{graduated ? '🌟' : '🌱'}</span>
-          <h3 className="text-[15px] font-bold text-navy" style={{ fontFamily: 'Fraunces, serif' }}>
+          <span aria-hidden="true" className="text-base">{graduated ? '🌟' : '🌱'}</span>
+          <h2 className="text-[15px] font-bold text-navy" style={{ fontFamily: 'Fraunces, serif' }}>
             {graduated ? 'Journey complete' : '21 / 90 journey'}
-          </h3>
+          </h2>
         </div>
-        <span className="text-[12px] text-navy/45 font-body">
-          {graduated ? '✨ 90 days' : `${streak} day${streak === 1 ? '' : 's'}${next ? ` · ${next - streak} to ${LABELS[next]}` : ''}`}
+        <span className="text-[12px] text-subtle font-body">
+          {graduated ? '90 days' : `${streak} day${streak === 1 ? '' : 's'}${next ? ` · ${next - streak} to ${LABELS[next]}` : ''}`}
         </span>
       </div>
 
@@ -41,18 +41,21 @@ export default function HabitTracker() {
           className="rounded-2xl p-5 mb-5 text-center"
           style={{ background: 'linear-gradient(135deg, rgba(126,191,149,0.18), rgba(245,201,106,0.18))', border: '1px solid rgba(126,191,149,0.35)' }}
         >
-          <div className="text-3xl mb-2">🎉</div>
+          <div aria-hidden="true" className="text-3xl mb-2">🎉</div>
           <p className="text-[15px] font-bold text-navy font-body mb-1" style={{ fontFamily: 'Fraunces, serif' }}>
             You made it — 90 days.
           </p>
-          <p className="text-[12.5px] text-navy/60 font-body leading-relaxed">
+          <p className="text-[12.5px] text-muted font-body leading-relaxed">
             This isn't a streak anymore — it's who you are now. We'll stop the counter here;
-            the habit is yours to keep. 🌿
+            the habit is yours to keep. <span aria-hidden="true">🌿</span>
           </p>
         </motion.div>
       )}
 
-      <div className="relative h-2 bg-navy/6 rounded-full mb-6">
+      <p className="sr-only">
+        {`Day ${Math.min(streak, max)} of ${max}. Milestones reached: ${MILESTONES.filter(m => streak >= m).map(m => `${m} days`).join(', ') || 'none yet'}.`}
+      </p>
+      <div aria-hidden="true" className="relative h-2 bg-navy/6 rounded-full mb-6">
         <motion.div
           className="absolute left-0 top-0 h-full rounded-full"
           style={{ background: 'linear-gradient(90deg,#7EBF95,#6D8FD8)' }}
@@ -70,7 +73,7 @@ export default function HabitTracker() {
                   borderColor: reached ? '#7EBF95' : 'rgba(26,31,53,0.15)',
                   boxShadow: reached ? '0 0 8px rgba(126,191,149,0.6)' : 'none',
                 }} />
-              <span className="absolute top-3 left-1/2 -translate-x-1/2 text-[9px] text-navy/40 font-body">{m}</span>
+              <span className="absolute top-3 left-1/2 -translate-x-1/2 text-[9px] text-subtle font-body">{m}</span>
             </div>
           )
         })}

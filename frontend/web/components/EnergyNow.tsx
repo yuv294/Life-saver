@@ -3,9 +3,11 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { api } from '@/lib/api'
 import { useAuth } from '@/lib/auth-context'
+import { useMotionPref } from '@/lib/motion-context'
 import { EnergyWindow } from '@/lib/types'
 
 const COLOR: Record<string, string> = { peak: '#7EBF95', high: '#6D8FD8', medium: '#F5C96A', low: '#B8A9D4' }
+const INK: Record<string, string> = { peak: 'var(--ink-sage)', high: 'var(--ink-blue)', medium: 'var(--ink-amber)', low: 'var(--ink-lavender)' }
 const FIT: Record<string, string> = {
   peak: 'Prime time for your hardest, most analytical work.',
   high: 'Good window for focused, meaningful tasks.',
@@ -19,6 +21,7 @@ function fmt(iso: string) {
 
 export default function EnergyNow() {
   const { token } = useAuth()
+  const { motionOff } = useMotionPref()
   const [now, setNow] = useState<EnergyWindow | null>(null)
   const [microBreak, setMicroBreak] = useState<EnergyWindow | null>(null)
 
@@ -47,20 +50,20 @@ export default function EnergyNow() {
     >
       <div className="relative flex-shrink-0">
         <motion.div
-          animate={{ scale: [1, 1.25, 1], opacity: [0.6, 0.2, 0.6] }}
-          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+          animate={motionOff ? { scale: 1, opacity: 0.4 } : { scale: [1, 1.25, 1], opacity: [0.6, 0.2, 0.6] }}
+          transition={motionOff ? { duration: 0 } : { duration: 2, repeat: Infinity, ease: 'easeInOut' }}
           className="absolute inset-0 rounded-full" style={{ background: col }}
         />
         <div className="relative w-3 h-3 rounded-full" style={{ background: col, boxShadow: `0 0 8px ${col}` }} />
       </div>
       <div className="flex-1 min-w-0">
         <p className="text-[13px] font-medium text-navy font-body">
-          <span style={{ color: col }} className="capitalize">{now.label} energy</span> right now
+          <span style={{ color: INK[now.label] || 'var(--ink-blue)' }} className="capitalize">{now.label} energy</span> right now
         </p>
-        <p className="text-[12px] text-navy/50 font-body leading-snug">{FIT[now.label]}</p>
+        <p className="text-[12px] text-muted font-body leading-snug">{FIT[now.label]}</p>
         {microBreak && (
-          <p className="text-[11px] text-navy/40 font-body mt-1">
-            ☕ Good micro-break around <b>{fmt(microBreak.start)}</b> (energy dips)
+          <p className="text-[11px] text-subtle font-body mt-1">
+            <span aria-hidden="true">☕</span> Good micro-break around <b>{fmt(microBreak.start)}</b> (energy dips)
           </p>
         )}
       </div>

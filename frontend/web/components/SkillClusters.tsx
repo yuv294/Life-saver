@@ -23,12 +23,12 @@ export default function SkillClusters() {
   return (
     <div>
       <div className="flex items-center gap-2 mb-3">
-        <span className="text-base">◈</span>
-        <span className="text-xs font-medium text-navy/40 tracking-widest uppercase font-body">
+        <span aria-hidden="true" className="text-base">◈</span>
+        <h2 className="text-xs font-medium text-subtle tracking-widest uppercase font-body">
           Cognitive sessions — batch by skill
-        </span>
+        </h2>
       </div>
-      <div className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1">
+      <div role="group" aria-label="Sessions by skill" tabIndex={0} className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1 rounded-2xl">
         {clusters.map((c, i) => {
           const col = skillColor(c.dominant_skill)
           return (
@@ -44,12 +44,12 @@ export default function SkillClusters() {
                 <span className="skill-badge" style={{ background: col.bg, color: col.fg }}>
                   {c.dominant_skill}
                 </span>
-                <span className="text-[11px] text-navy/40 font-body">
+                <span className="text-[11px] text-subtle font-body">
                   ~{Math.round(c.estimated_total_hours)}h
                 </span>
               </div>
               <p className="text-[14px] font-medium text-navy font-body leading-snug">{c.name}</p>
-              <p className="text-[12px] text-navy/45 font-body mt-1">
+              <p className="text-[12px] text-subtle font-body mt-1">
                 {c.task_ids.length} task{c.task_ids.length === 1 ? '' : 's'} share this focus
               </p>
             </motion.div>

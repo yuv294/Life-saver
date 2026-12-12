@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useState, useId } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { api } from '@/lib/api'
 import { useAuth } from '@/lib/auth-context'
@@ -10,6 +10,7 @@ interface Props {
 
 export default function ContextSave({ taskId }: Props) {
   const { token } = useAuth()
+  const noteId = useId()
   const [open, setOpen] = useState(false)
   const [breadcrumb, setBreadcrumb] = useState<string | null>(null)
   const [savedAt, setSavedAt] = useState<string | null>(null)
@@ -50,9 +51,10 @@ export default function ContextSave({ taskId }: Props) {
     <div className="mt-2">
       <button
         onClick={toggle}
-        className="text-[11px] font-body text-navy/45 hover:text-navy/70 transition-colors flex items-center gap-1.5"
+        aria-expanded={open}
+        className="text-[11px] font-body text-subtle hover:text-navy transition-colors flex items-center gap-1.5"
       >
-        <span>⏸️</span>
+        <span aria-hidden="true">⏸️</span>
         {open ? 'Hide context' : 'Pause & save context'}
       </button>
 
@@ -67,30 +69,32 @@ export default function ContextSave({ taskId }: Props) {
           >
             <div className="mt-3 space-y-3">
               {loading ? (
-                <div className="flex items-center gap-2 text-navy/40 text-[12px] font-body py-1">
+                <div className="flex items-center gap-2 text-subtle text-[12px] font-body py-1">
                   <div className="w-3 h-3 rounded-full border border-night-blue/30 border-t-night-blue animate-spin" />
                   Loading your breadcrumb…
                 </div>
               ) : breadcrumb ? (
                 <div className="rounded-xl p-3" style={{ background: '#FBEFD6' }}>
                   <p className="text-[10px] uppercase tracking-widest font-body mb-1.5 font-semibold" style={{ color: '#8A5A00' }}>
-                    🍞 Where you left off
+                    <span aria-hidden="true">🍞</span> Where you left off
                   </p>
                   <p className="text-[12.5px] font-body leading-relaxed whitespace-pre-wrap" style={{ color: '#3F3A2A' }}>
                     {breadcrumb}
                   </p>
                 </div>
               ) : (
-                <p className="text-[12px] text-navy/40 font-body">No saved context yet — jot down where you are.</p>
+                <p className="text-[12px] text-subtle font-body">No saved context yet — jot down where you are.</p>
               )}
 
               <div>
+                <label htmlFor={noteId} className="block text-[10px] uppercase tracking-widest text-subtle font-body mb-1">10-second brain dump</label>
                 <textarea
+                  id={noteId}
                   value={dump}
                   onChange={(e) => setDump(e.target.value)}
                   rows={2}
-                  placeholder="10-second brain dump: what's done, what you're thinking, what's next…"
-                  className="w-full px-3 py-2 rounded-xl border border-navy/10 bg-[var(--field-bg)] text-navy placeholder-navy/30 text-[12.5px] font-body focus:outline-none focus:border-night-blue/40 transition-all"
+                  placeholder="What's done, what you're thinking, what's next…"
+                  className="w-full px-3 py-2 rounded-xl border border-[var(--control-edge)] bg-[var(--field-bg)] text-navy placeholder:text-subtle text-[12.5px] font-body transition-all"
                   style={{ resize: 'none' }}
                 />
                 <div className="flex justify-end mt-2">
@@ -98,9 +102,9 @@ export default function ContextSave({ taskId }: Props) {
                     onClick={save}
                     disabled={saving || !dump.trim()}
                     className="text-[11px] font-medium text-white px-3 py-1.5 rounded-xl font-body transition-transform hover:-translate-y-0.5 disabled:opacity-50"
-                    style={{ background: 'linear-gradient(135deg, #6D8FD8 0%, #8BA5E0 100%)' }}
+                    style={{ background: 'var(--btn-blue)' }}
                   >
-                    {saving ? 'Saving…' : '✦ Save context'}
+                    {saving ? 'Saving…' : <><span aria-hidden="true">✦</span> Save context</>}
                   </button>
                 </div>
               </div>

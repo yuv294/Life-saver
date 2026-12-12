@@ -6,6 +6,7 @@
 
 /* ── DARK THEME (default — night sky) ── */
 :root, [data-theme="dark"] {
+  color-scheme: dark;  /* native date icons and menus follow the theme */
   --bg:           #0A0F1E;
   --bg2:          #0E1628;
   --surface:      rgba(255, 255, 255, 0.055);
@@ -13,8 +14,8 @@
   --border:       rgba(109, 143, 216, 0.18);
   --border-hover: rgba(109, 143, 216, 0.35);
   --text:         #E8EEF7;
-  --text-muted:   rgba(232, 238, 247, 0.45);
-  --text-faint:   rgba(232, 238, 247, 0.22);
+  --text-muted:   rgba(232, 238, 247, 0.80);
+  --text-faint:   rgba(232, 238, 247, 0.66);
   --blue:         #6D8FD8;
   --blue-bright:  #8AABF0;
   --amber:        #F5A623;
@@ -29,10 +30,27 @@
   /* primary text/divider color as an RGB triplet so Tailwind `navy/NN` opacity works */
   --navy-rgb:     226 233 245;   /* light text for the night-sky theme */
   --field-bg:     rgba(255,255,255,0.06);
+  /* coloured text, at least 4.5:1 on cards and modals in this theme */
+  --ink-blue:     #81A2E4;
+  --ink-sage:     #5DB183;
+  --ink-amber:    #CF9A2E;
+  --ink-lavender: #B195DA;
+  --ink-teal:     #36B2B2;
+  --ink-coral:    #E18B75;
+  --ink-slate:    #91A1C1;
+  /* edges of inputs and checkboxes, at least 3:1 */
+  --focus-ring:   #A9C4FF;
+  --control-edge: rgba(226, 233, 245, 0.50);
+  /* button fills, dark enough at both ends for white text (4.5:1) in either theme */
+  --btn-blue:     linear-gradient(135deg, #3F68C2 0%, #4971CE 100%);
+  --btn-sage:     linear-gradient(135deg, #3B7750 0%, #418258 100%);
+  --btn-lavender: linear-gradient(135deg, #8167B3 0%, #7059A3 100%);
+  --btn-coral:    linear-gradient(135deg, #B8452B 0%, #C4492D 100%);
 }
 
 /* ── LIGHT THEME (daytime sky) ── */
 [data-theme="light"] {
+  color-scheme: light;
   --bg:           #F0F6FF;
   --bg2:          #E8F2FF;
   --surface:      rgba(255, 255, 255, 0.82);
@@ -40,8 +58,8 @@
   --border:       rgba(109, 143, 216, 0.14);
   --border-hover: rgba(109, 143, 216, 0.3);
   --text:         #1A1F35;
-  --text-muted:   rgba(26, 31, 53, 0.50);
-  --text-faint:   rgba(26, 31, 53, 0.25);
+  --text-muted:   rgba(26, 31, 53, 0.80);
+  --text-faint:   rgba(26, 31, 53, 0.70);
   --blue:         #5278C8;
   --blue-bright:  #3B62BA;
   --amber:        #D4880A;
@@ -55,6 +73,15 @@
   --glow-blue:    0 0 20px rgba(109,143,216,0.12);
   --navy-rgb:     26 31 53;       /* dark text for the daytime theme */
   --field-bg:     rgba(255,255,255,0.75);
+  --ink-blue:     #285ABD;
+  --ink-sage:     #336A4C;
+  --ink-amber:    #795A1B;
+  --ink-lavender: #7442BD;
+  --ink-teal:     #206868;
+  --ink-coral:    #A53E24;
+  --ink-slate:    #4C6086;
+  --focus-ring:   #285ABD;
+  --control-edge: rgba(26, 31, 53, 0.58);
 }
 
 * { box-sizing: border-box; padding: 0; margin: 0; }
@@ -67,6 +94,24 @@ html, body {
   overflow-x: hidden;
   transition: background 0.4s ease, color 0.3s ease;
 }
+
+/* ── Keyboard focus: every interactive element gets the same clear ring ── */
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+/* containers that only receive focus from script or the skip link */
+main:focus, [role="dialog"]:focus { outline: none; }
+
+/* ── Skip link: the first Tab stop, visible only while focused ── */
+.skip-link {
+  position: fixed; top: 12px; left: 12px; z-index: 60;
+  padding: 10px 16px; border-radius: 12px;
+  background: var(--bg2); color: var(--text);
+  border: 1px solid var(--control-edge);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
 
 #star-canvas {
   position: fixed;
@@ -178,3 +223,21 @@ html, body {
 .delay-4 { animation-delay: 0.4s; }
 .delay-5 { animation-delay: 0.5s; }
 .delay-6 { animation-delay: 0.6s; }
+
+/* ── Reduced motion: from the system setting, or the "Pause motion" button ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+[data-motion="off"] *, [data-motion="off"] *::before, [data-motion="off"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

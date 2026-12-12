@@ -1,14 +1,18 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { Task, quadrantInfo, skillColor } from '@/lib/types'
 import { api } from '@/lib/api'
 import { useAuth } from '@/lib/auth-context'
+import { useToast } from './Toast'
 import ProcrastinationInsight from './ProcrastinationInsight'
 import ContextSave from './ContextSave'
 import RescheduleModal from './RescheduleModal'
 import CascadeBadge from './CascadeBadge'
 import CompletionBurst from './CompletionBurst'
+
+// Same words as the Difficulty field in the Add task form.
+const COMPLEXITY_LABEL: Record<string, string> = { low: 'Easy', medium: 'Medium', high: 'Hard' }
 
 const COMPLEXITY_DOTS: Record<string, string> = {
   low: '#7EBF95',
@@ -24,14 +28,28 @@ interface Props {
 
 export default function TaskCard({ task, onUpdate, compact = false }: Props) {
   const { token } = useAuth()
+  const { announce } = useToast()
   const q = quadrantInfo(task.eisenhower_quadrant)
   const [reschedOpen, setReschedOpen] = useState(false)
   const [celebrating, setCelebrating] = useState(false)
+  const isComplete = task.status === 'completed'
+
+  // Completing a task can remove its card from the list, and keyboard focus with it.
+  // Send focus to the page content so the user isn't thrown back to the top.
+  const justCompleted = useRef(false)
+  useEffect(() => () => {
+    if (!justCompleted.current) return
+    requestAnimationFrame(() => {
+      if (document.activeElement === document.body) document.getElementById('main')?.focus({ preventScroll: true })
+    })
+  }, [])
 
   const handleComplete = async () => {
-    if (!token || celebrating) return
+    if (!token || celebrating || isComplete) return
     try {
       await api.completeTask(token, task.id)
+      justCompleted.current = true
+      announce(`Task completed: ${task.title}`)
       setCelebrating(true)  // burst plays, then refreshes via onDone
     } catch {}
   }
@@ -61,10 +79,14 @@ export default function TaskCard({ task, onUpdate, compact = false }: Props) {
         {/* Complete checkbox */}
         <button
           onClick={handleComplete}
-          className="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full border-2 border-navy/20 hover:border-sage hover:bg-sage/10 transition-all duration-200 flex items-center justify-center"
-          title="Mark complete"
+          aria-disabled={isComplete}
+          className={`mt-0.5 flex-shrink-0 w-5 h-5 rounded-full border-2 transition-all duration-200 flex items-center justify-center ${isComplete ? 'border-ink-sage cursor-default' : 'border-[var(--control-edge)] hover:border-sage hover:bg-sage/10'}`}
+          title={isComplete ? 'Completed' : 'Mark complete'}
+          aria-label={`${isComplete ? 'Completed' : 'Mark complete'}: ${task.title}`}
         >
-          <div className="w-2 h-2 rounded-full bg-transparent group-hover:bg-sage transition-colors duration-200" />
+          {isComplete
+            ? <span aria-hidden="true" className="text-[11px] leading-none font-bold text-ink-sage">✓</span>
+            : <div className="w-2 h-2 rounded-full bg-transparent group-hover:bg-sage transition-colors duration-200" />}
         </button>
 
         <div className="flex-1 min-w-0">
@@ -75,7 +97,7 @@ export default function TaskCard({ task, onUpdate, compact = false }: Props) {
           </div>
 
           {!compact && task.description && (
-            <p className="text-navy/45 text-[13px] font-body font-light mb-3 line-clamp-2 leading-relaxed">
+            <p className="text-subtle text-[13px] font-body font-light mb-3 line-clamp-2 leading-relaxed">
               {task.description}
             </p>
           )}
@@ -104,22 +126,27 @@ export default function TaskCard({ task, onUpdate, compact = false }: Props) {
             {/* Complexity dot */}
             <div className="flex items-center gap-1">
               <div
+                aria-hidden="true"
                 className="w-2 h-2 rounded-full"
                 style={{ background: COMPLEXITY_DOTS[task.complexity] || '#B8A9D4' }}
               />
-              <span className="text-[11px] text-navy/35 font-body">{task.estimated_hours}h</span>
+              <span className="text-[11px] text-subtle font-body">{COMPLEXITY_LABEL[task.complexity] && `${COMPLEXITY_LABEL[task.complexity]} · `}{task.estimated_hours}h</span>
             </div>
 
             {/* Deadline */}
             {daysUntil !== null && (
-              <span className={`text-[11px] font-body ${daysUntil <= 1 ? 'text-coral font-medium' : daysUntil <= 3 ? 'text-amber-600' : 'text-navy/35'}`}>
-                {daysUntil === 0 ? 'today' : daysUntil < 0 ? 'overdue' : `${daysUntil}d`}
+              <span className={`text-[11px] font-body ${daysUntil <= 1 ? 'text-ink-coral font-medium' : daysUntil <= 3 ? 'text-ink-amber' : 'text-subtle'}`}>
+                {daysUntil === 0 ? 'today' : daysUntil < 0 ? (
+                  <><span aria-hidden="true">⚠ </span>overdue</>
+                ) : (
+                  <><span aria-hidden="true">{daysUntil}d</span><span className="sr-only">due in {daysUntil} day{daysUntil === 1 ? '' : 's'}</span></>
+                )}
               </span>
             )}
 
             {/* Rescheduled */}
             {task.reschedule_count > 0 && (
-              <span className="text-[11px] text-navy/25 font-body">↺ {task.reschedule_count}</span>
+              <span className="text-[11px] text-subtle font-body"><span aria-hidden="true">↺ {task.reschedule_count}</span><span className="sr-only">moved {task.reschedule_count} time{task.reschedule_count === 1 ? '' : 's'}</span></span>
             )}
           </div>
         </div>
@@ -135,9 +162,9 @@ export default function TaskCard({ task, onUpdate, compact = false }: Props) {
           <ContextSave taskId={task.id} />
           <button
             onClick={() => setReschedOpen(true)}
-            className="mt-2 text-[11px] font-body text-navy/45 hover:text-navy/70 transition-colors flex items-center gap-1.5"
+            className="mt-2 text-[11px] font-body text-subtle hover:text-navy transition-colors flex items-center gap-1.5"
           >
-            <span>🗓️</span> Reschedule
+            <span aria-hidden="true">🗓️</span> Reschedule<span className="sr-only">: {task.title}</span>
           </button>
           <RescheduleModal
             task={task}

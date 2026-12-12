@@ -39,13 +39,13 @@ export default function CascadeBadge({ taskId, severity }: Props) {
 
   return (
     <div className="mt-3 pt-3 border-t border-navy/5">
-      <button onClick={toggle} className="flex items-center gap-1.5 text-left">
-        <span className="text-[11px]">🌊</span>
-        <span className="text-[11px] text-navy/45 font-body hover:text-navy/70 transition-colors">
+      <button onClick={toggle} aria-expanded={open} className="flex items-center gap-1.5 text-left">
+        <span aria-hidden="true" className="text-[11px]">🌊</span>
+        <span className="text-[11px] text-subtle font-body hover:text-navy transition-colors">
           Delays {severity} other task{severity === 1 ? '' : 's'}
         </span>
         {data?.critical_path_affected && (
-          <span className="skill-badge" style={{ background: '#FCEDE9', color: '#E08A76' }}>critical path</span>
+          <span className="skill-badge" style={{ color: 'var(--ink-coral)' }}>critical path</span>
         )}
       </button>
 
@@ -60,17 +60,17 @@ export default function CascadeBadge({ taskId, severity }: Props) {
           >
             <div className="mt-2 pl-5">
               {loading ? (
-                <p className="text-[11px] text-navy/40 font-body">Tracing the cascade…</p>
+                <p className="text-[11px] text-subtle font-body">Tracing the cascade…</p>
               ) : data?.at_risk_titles && data.at_risk_titles.length > 0 ? (
                 <ul className="space-y-1">
                   {data.at_risk_titles.map((title, i) => (
-                    <li key={i} className="flex items-center gap-1.5 text-[12px] text-navy/60 font-body">
-                      <span className="text-navy/25">↳</span> {title}
+                    <li key={i} className="flex items-center gap-1.5 text-[12px] text-muted font-body">
+                      <span aria-hidden="true" className="text-subtle">↳</span> {title}
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="text-[11px] text-navy/40 font-body">No downstream tasks.</p>
+                <p className="text-[11px] text-subtle font-body">No downstream tasks.</p>
               )}
             </div>
           </motion.div>

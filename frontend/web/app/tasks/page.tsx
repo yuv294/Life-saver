@@ -89,7 +89,7 @@ export default function TasksPage() {
     <div className="min-h-screen">
       <Nav />
       <AuthGate>
-        <main className="max-w-3xl mx-auto px-6 pb-24">
+        <main id="main" tabIndex={-1} className="max-w-3xl mx-auto px-6 pb-24">
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -102,7 +102,7 @@ export default function TasksPage() {
                 <h1 className="text-4xl font-bold text-navy" style={{ fontFamily: 'Fraunces, serif' }}>
                   Your tasks
                 </h1>
-                <p className="text-navy/40 text-sm font-body mt-1 font-light">
+                <p className="text-subtle text-sm font-body mt-1 font-light">
                   {tasks.filter(t => t.status !== 'completed').length} remaining · {tasks.filter(t => t.status === 'completed').length} complete
                 </p>
               </div>
@@ -110,9 +110,9 @@ export default function TasksPage() {
                 onClick={runAudit}
                 disabled={auditLoading}
                 className="text-sm font-semibold text-white font-body rounded-xl px-4 py-2.5 transition-transform hover:-translate-y-0.5 disabled:opacity-60 flex items-center gap-2"
-                style={{ background: 'linear-gradient(135deg, #6D8FD8 0%, #8BA5E0 100%)', boxShadow: '0 4px 16px rgba(109,143,216,0.4)' }}
+                style={{ background: 'var(--btn-blue)', boxShadow: '0 4px 16px rgba(109,143,216,0.4)' }}
               >
-                {auditLoading ? 'Auditing…' : '✦ Audit backlog'}
+                {auditLoading ? 'Auditing…' : <><span aria-hidden="true">✦</span> Audit backlog</>}
               </button>
             </div>
           </motion.div>
@@ -125,27 +125,29 @@ export default function TasksPage() {
               className="glass-card p-5 mb-5 border border-amber/30"
             >
               <div className="flex items-center gap-2 mb-3">
-                <span>🌊</span>
-                <span className="text-sm font-medium text-navy font-body">Backlog health: {auditResult.health_score}/100</span>
+                <span aria-hidden="true">🌊</span>
+                <h2 className="text-sm font-medium text-navy font-body">Backlog health: {auditResult.health_score}/100</h2>
               </div>
               <div className="space-y-3">
                 {auditResult.candidates.slice(0, 5).map((c: any) => (
                   <div key={c.task_id} className="border-b border-navy/5 last:border-0 pb-3 last:pb-0">
                     <div className="flex items-start gap-2 mb-1.5">
-                      <span className={`text-xs font-medium px-2 py-0.5 rounded-full font-body ${c.recommendation === 'abandon' ? 'bg-coral/15 text-coral' : 'bg-amber/20 text-amber-700'}`}>
+                      <span className={`text-xs font-medium px-2 py-0.5 rounded-full font-body ${c.recommendation === 'abandon' ? 'bg-coral/10 text-ink-coral' : 'bg-amber/10 text-ink-amber'}`}>
                         {c.recommendation}
                       </span>
-                      <span className="text-xs text-navy/60 font-body flex-1">{c.task_title} — {c.reason}</span>
+                      <span className="text-xs text-muted font-body flex-1">{c.task_title} — {c.reason}</span>
                     </div>
                     <div className="flex gap-1.5 pl-1">
                       {(['abandon', 'delegate', 'defer'] as const).map(a => (
                         <button
                           key={a}
                           onClick={() => applyAudit(c.task_id, a)}
-                          className={`text-[11px] font-body px-2.5 py-1 rounded-lg transition-all hover:-translate-y-0.5 ${a === c.recommendation ? 'text-white' : 'text-navy/55 glass-card'}`}
-                          style={a === c.recommendation ? { background: a === 'abandon' ? '#E08A76' : 'linear-gradient(135deg,#6D8FD8,#8BA5E0)' } : {}}
+                          className={`text-[11px] font-body px-2.5 py-1 rounded-lg transition-all hover:-translate-y-0.5 ${a === c.recommendation ? 'text-white' : 'text-muted glass-card'}`}
+                          style={a === c.recommendation ? { background: a === 'abandon' ? 'var(--btn-coral)' : 'var(--btn-blue)' } : {}}
                         >
-                          {a === 'abandon' ? '🗑 Abandon' : a === 'delegate' ? '🤝 Delegate' : '⏳ Defer 2w'}
+                          <span aria-hidden="true">{a === 'abandon' ? '🗑' : a === 'delegate' ? '🤝' : '⏳'}</span>{' '}
+                          {a === 'abandon' ? 'Abandon' : a === 'delegate' ? 'Delegate' : 'Defer 2w'}
+                          <span className="sr-only">: {c.task_title}</span>
                         </button>
                       ))}
                     </div>
@@ -156,14 +158,15 @@ export default function TasksPage() {
           )}
 
           {/* Filters */}
-          <div className="flex gap-2 mb-6 overflow-x-auto pb-1">
+          <div role="group" aria-label="Filter tasks" className="flex gap-2 mb-5 -mx-1.5 overflow-x-auto p-1.5">
             {FILTERS.map(f => (
               <button
                 key={f.key}
                 onClick={() => setFilter(f.key)}
-                className={`flex-shrink-0 px-4 py-1.5 rounded-2xl text-sm font-medium font-body transition-all duration-200 ${filter === f.key ? 'text-white' : 'text-navy/50 hover:text-navy/70 glass-card'}`}
+                aria-pressed={filter === f.key}
+                className={`flex-shrink-0 px-4 py-1.5 rounded-2xl text-sm font-medium font-body transition-all duration-200 ${filter === f.key ? 'text-white' : 'text-muted hover:text-navy glass-card'}`}
                 style={filter === f.key ? {
-                  background: 'linear-gradient(135deg, #6D8FD8 0%, #8BA5E0 100%)',
+                  background: 'var(--btn-blue)',
                   boxShadow: '0 2px 12px rgba(109,143,216,0.3)',
                 } : {}}
               >
@@ -173,14 +176,15 @@ export default function TasksPage() {
           </div>
 
           {/* Task groups */}
-          {loading ? (
-            <div className="flex justify-center py-16">
+          {loading && tasks.length === 0 ? (
+            <div role="status" className="flex justify-center py-16">
+              <span className="sr-only">Loading tasks</span>
               <div className="w-8 h-8 rounded-full border-2 border-night-blue/20 border-t-night-blue animate-spin" />
             </div>
           ) : filtered.length === 0 ? (
             <div className="glass-card p-12 text-center">
-              <div className="text-3xl mb-3 opacity-30">✦</div>
-              <p className="text-navy/35 text-sm font-body">Nothing here yet</p>
+              <div aria-hidden="true" className="text-3xl mb-3 opacity-30">✦</div>
+              <p className="text-subtle text-sm font-body">Nothing here yet</p>
             </div>
           ) : (
             <div className="space-y-8">
@@ -193,11 +197,11 @@ export default function TasksPage() {
                 >
                   <div className="flex items-center gap-2 mb-3">
                     <div className="constellation-dot" style={{ width: 5, height: 5 }} />
-                    <span className="text-xs font-medium text-navy/40 tracking-widest uppercase font-body">
+                    <h2 className="text-xs font-medium text-subtle tracking-widest uppercase font-body">
                       {cluster}
-                    </span>
+                    </h2>
                     <div className="h-px flex-1 bg-navy/5" />
-                    <span className="text-[10px] text-navy/25 font-body">{clusterTasks.length}</span>
+                    <span className="text-[10px] text-subtle font-body">{clusterTasks.length}<span className="sr-only"> task{clusterTasks.length === 1 ? '' : 's'}</span></span>
                   </div>
                   <div className="space-y-3">
                     {clusterTasks.map(t => (
@@ -208,7 +212,6 @@ export default function TasksPage() {
               ))}
             </div>
           )}
-        </main>
 
         <motion.button
           initial={{ scale: 0 }}
@@ -219,12 +222,14 @@ export default function TasksPage() {
           onClick={() => setCreateOpen(true)}
           className="fixed bottom-8 right-8 w-14 h-14 rounded-full text-white text-xl flex items-center justify-center z-20 animate-glow-pulse"
           style={{
-            background: 'linear-gradient(135deg, #6D8FD8 0%, #8BA5E0 100%)',
+            background: 'var(--btn-blue)',
             boxShadow: '0 6px 24px rgba(109, 143, 216, 0.45)',
           }}
+          aria-label="Add task"
         >
-          +
+          <span aria-hidden="true">+</span>
         </motion.button>
+        </main>
 
         <CreateTaskModal open={createOpen} onClose={() => setCreateOpen(false)} onCreated={load} />
       </AuthGate>

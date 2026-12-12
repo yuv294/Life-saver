@@ -33,26 +33,26 @@ export default function RecoveryShield() {
   return (
     <div className="glass-card p-5">
       <div className="flex items-center gap-2 mb-3">
-        <span className="text-base">🛡️</span>
-        <h3 className="text-[14px] font-bold text-navy" style={{ fontFamily: 'Fraunces, serif' }}>Recovery shields</h3>
+        <span aria-hidden="true" className="text-base">🛡️</span>
+        <h2 className="text-[14px] font-bold text-navy" style={{ fontFamily: 'Fraunces, serif' }}>Recovery shields</h2>
       </div>
       <div className="flex items-center gap-1.5 mb-3">
         {Array.from({ length: TOTAL }).map((_, i) => (
-          <motion.span key={i} initial={false} animate={{ scale: i < remaining ? 1 : 0.85, opacity: i < remaining ? 1 : 0.3 }}
+          <motion.span key={i} aria-hidden="true" initial={false} animate={{ scale: i < remaining ? 1 : 0.85, opacity: i < remaining ? 1 : 0.3 }}
             style={{ fontSize: 18, filter: i < remaining ? 'none' : 'grayscale(1)' }}>
             🛡️
           </motion.span>
         ))}
-        <span className="text-[12px] text-navy/45 font-body ml-1">{remaining}/{TOTAL} left this month</span>
+        <span role="status" className="text-[12px] text-subtle font-body ml-1">{remaining}/{TOTAL} left this month</span>
       </div>
-      <p className="text-[11px] text-navy/45 font-body mb-3 leading-relaxed">
+      <p className="text-[11px] text-subtle font-body mb-3 leading-relaxed">
         Life happens. Use a shield to protect your streak on a day you can't show up.
       </p>
       <button
         onClick={use}
         disabled={busy || remaining <= 0}
         className="text-[12px] font-medium text-white px-3 py-1.5 rounded-xl font-body transition-transform hover:-translate-y-0.5 disabled:opacity-50"
-        style={{ background: 'linear-gradient(135deg,#B8A9D4,#9F8EC4)' }}
+        style={{ background: 'var(--btn-lavender)' }}
       >
         {justUsed ? '✓ Streak protected' : busy ? '…' : remaining <= 0 ? 'None left' : 'Use a recovery day'}
       </button>

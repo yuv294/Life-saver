@@ -16,17 +16,17 @@ export default function SkillLevels({ tasks }: { tasks: Task[] }) {
   return (
     <div className="glass-card p-6">
       <div className="flex items-center gap-2 mb-4">
-        <span className="text-base">🎖️</span>
+        <span aria-hidden="true" className="text-base">🎖️</span>
         <div>
-          <h3 className="text-[15px] font-bold text-navy" style={{ fontFamily: 'Fraunces, serif' }}>
+          <h2 className="text-[15px] font-bold text-navy" style={{ fontFamily: 'Fraunces, serif' }}>
             Skill levels
-          </h3>
-          <p className="text-[11px] text-navy/40 font-body mt-0.5">Every 2 completions levels up a skill</p>
+          </h2>
+          <p className="text-[11px] text-subtle font-body mt-0.5">Every 2 completions levels up a skill</p>
         </div>
       </div>
 
       {skills.length === 0 ? (
-        <p className="text-navy/35 text-sm font-body text-center py-6">Complete tasks to level up your skills</p>
+        <p className="text-subtle text-sm font-body text-center py-6">Complete tasks to level up your skills</p>
       ) : (
         <div className="space-y-3">
           {skills.map(({ skill, n, level, prog }, i) => {
@@ -43,7 +43,7 @@ export default function SkillLevels({ tasks }: { tasks: Task[] }) {
                     initial={{ width: 0 }} animate={{ width: `${prog * 100 || 100}%` }}
                     transition={{ duration: 0.8, ease: 'easeOut' }} />
                 </div>
-                <p className="text-[10px] text-navy/35 font-body mt-0.5">{n} completed</p>
+                <p className="text-[10px] text-subtle font-body mt-0.5">{n} completed</p>
               </motion.div>
             )
           })}

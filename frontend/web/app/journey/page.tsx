@@ -17,7 +17,7 @@ function EnergyBar({ level, label, time }: { level: number; label: string; time:
   const color = level >= 0.7 ? '#7EBF95' : level >= 0.4 ? '#6D8FD8' : '#B8A9D4'
   return (
     <div className="flex items-center gap-3">
-      <span className="text-[11px] text-navy/40 font-body w-14 flex-shrink-0">{time}</span>
+      <span className="text-[11px] text-subtle font-body w-14 flex-shrink-0">{time}</span>
       <div className="flex-1 h-2 bg-navy/6 rounded-full overflow-hidden">
         <motion.div
           className="h-full rounded-full"
@@ -27,7 +27,7 @@ function EnergyBar({ level, label, time }: { level: number; label: string; time:
           transition={{ duration: 0.8, ease: 'easeOut', delay: 0.1 }}
         />
       </div>
-      <span className="text-[11px] text-navy/50 font-body w-16 flex-shrink-0">{label}</span>
+      <span className="text-[11px] text-muted font-body w-16 flex-shrink-0">{label}<span className="sr-only"> energy, {Math.round(level * 100)}%</span></span>
     </div>
   )
 }
@@ -65,7 +65,7 @@ export default function JourneyPage() {
     <div className="min-h-screen">
       <Nav />
       <AuthGate>
-        <main className="max-w-5xl mx-auto px-6 pb-24">
+        <main id="main" tabIndex={-1} className="max-w-5xl mx-auto px-6 pb-24">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -75,7 +75,7 @@ export default function JourneyPage() {
             <h1 className="text-4xl font-bold text-navy" style={{ fontFamily: 'Fraunces, serif' }}>
               Your journey
             </h1>
-            <p className="text-navy/40 text-sm font-body mt-1 font-light">
+            <p className="text-subtle text-sm font-body mt-1 font-light">
               Every completed task is a star in your sky
             </p>
           </motion.div>
@@ -108,16 +108,16 @@ export default function JourneyPage() {
               transition={{ delay: 0.2, duration: 0.55 }}
               className="glass-card p-6"
             >
-              <div className="text-xs font-medium text-navy/40 tracking-widest uppercase font-body mb-5">Numbers</div>
+              <h2 className="text-xs font-medium text-subtle tracking-widest uppercase font-body mb-5">Numbers</h2>
               {[
-                { label: 'Wins (done)', value: doneTasks.length, icon: '✦', color: '#F5C96A' },
-                { label: 'In motion', value: tasks.filter(t => t.status !== 'completed' && t.status !== 'abandoned').length, icon: '○', color: '#6D8FD8' },
-                { label: 'Skill areas', value: new Set(tasks.flatMap(t => t.skill_tags || [])).size, icon: '◈', color: '#7EBF95' },
+                { label: 'Wins (done)', value: doneTasks.length, icon: '✦', color: 'var(--ink-amber)' },
+                { label: 'In motion', value: tasks.filter(t => t.status !== 'completed' && t.status !== 'abandoned').length, icon: '○', color: 'var(--ink-blue)' },
+                { label: 'Skill areas', value: new Set(tasks.flatMap(t => t.skill_tags || [])).size, icon: '◈', color: 'var(--ink-sage)' },
               ].map(s => (
                 <div key={s.label} className="flex items-center justify-between py-3 border-b border-navy/5 last:border-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-sm" style={{ color: s.color }}>{s.icon}</span>
-                    <span className="text-sm text-navy/60 font-body">{s.label}</span>
+                    <span aria-hidden="true" className="text-sm" style={{ color: s.color }}>{s.icon}</span>
+                    <span className="text-sm text-muted font-body">{s.label}</span>
                   </div>
                   <span className="text-xl font-bold font-body" style={{ fontFamily: 'Fraunces, serif', color: s.color }}>
                     {s.value}
@@ -128,7 +128,7 @@ export default function JourneyPage() {
               {/* Progress bar */}
               {tasks.length > 0 && (
                 <div className="mt-5">
-                  <div className="flex justify-between text-[11px] text-navy/35 font-body mb-1.5">
+                  <div className="flex justify-between text-[11px] text-subtle font-body mb-1.5">
                     <span>Completion</span>
                     <span>{Math.round((doneTasks.length / tasks.length) * 100)}%</span>
                   </div>
@@ -154,12 +154,12 @@ export default function JourneyPage() {
                 className="lg:col-span-2 glass-card p-6"
               >
                 <div className="flex items-center gap-2 mb-5">
-                  <span className="text-base">⚡</span>
+                  <span aria-hidden="true" className="text-base">⚡</span>
                   <div>
-                    <h3 className="text-[15px] font-bold text-navy font-display" style={{ fontFamily: 'Fraunces, serif' }}>
+                    <h2 className="text-[15px] font-bold text-navy font-display" style={{ fontFamily: 'Fraunces, serif' }}>
                       Energy forecast
-                    </h3>
-                    <p className="text-[11px] text-navy/40 font-body mt-0.5">Next 8 hours based on your patterns</p>
+                    </h2>
+                    <p className="text-[11px] text-subtle font-body mt-0.5">Next 8 hours based on your patterns</p>
                   </div>
                 </div>
                 <div className="space-y-2">
@@ -184,13 +184,13 @@ export default function JourneyPage() {
             >
               <div className="glass-card p-6">
                 <div className="flex items-center gap-2 mb-4">
-                  <span className="text-base">🌟</span>
-                  <h3 className="text-[15px] font-bold text-navy" style={{ fontFamily: 'Fraunces, serif' }}>
+                  <span aria-hidden="true" className="text-base">🌟</span>
+                  <h2 className="text-[15px] font-bold text-navy" style={{ fontFamily: 'Fraunces, serif' }}>
                     Wins wall
-                  </h3>
+                  </h2>
                 </div>
                 {wins.length === 0 ? (
-                  <p className="text-navy/35 text-sm font-body text-center py-6">
+                  <p className="text-subtle text-sm font-body text-center py-6">
                     Complete tasks to see them light up here
                   </p>
                 ) : (
@@ -203,7 +203,7 @@ export default function JourneyPage() {
                         transition={{ delay: i * 0.05 + 0.5 }}
                         className="flex items-center gap-2.5 py-2 border-b border-navy/5 last:border-0"
                       >
-                        <span className="text-amber text-sm">✦</span>
+                        <span aria-hidden="true" className="text-ink-amber text-sm">✦</span>
                         <span className="text-[13px] text-navy/70 font-body line-clamp-1">{t.title}</span>
                       </motion.div>
                     ))}

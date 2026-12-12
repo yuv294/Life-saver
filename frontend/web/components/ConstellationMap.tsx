@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef, useMemo, useState } from 'react'
 import { Task } from '@/lib/types'
+import { useMotionPref } from '@/lib/motion-context'
 
 interface Props {
   tasks: Task[]
@@ -34,6 +35,7 @@ function lighten([r, g, b]: [number, number, number], t: number): [number, numbe
 }
 
 export default function ConstellationMap({ tasks, width: widthProp = 600, height = 360 }: Props) {
+  const { motionOff } = useMotionPref()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
   // measure the container so the sky fills the available width and grows with it
@@ -183,42 +185,52 @@ export default function ConstellationMap({ tasks, width: widthProp = 600, height
         ctx.fill()
       }
 
-      raf = requestAnimationFrame(render)
+      if (!motionOff) raf = requestAnimationFrame(render)
     }
     render()
     return () => cancelAnimationFrame(raf)
-  }, [nodes, dust, width, height])
+  }, [nodes, dust, width, height, motionOff])
 
   const skillsPresent = Array.from(
     new Set(tasks.map(t => (t.skill_tags && t.skill_tags[0]) || 'general'))
   )
 
+  // Text version of the map for screen readers, built from the same tasks.
+  const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
+  const summary = `Skill map: ${plural(tasks.length, 'task')}, ${tasks.filter(t => t.status === 'completed').length} completed, across ${plural(skillsPresent.length, 'skill area')}. `
+    + skillsPresent.map(skill => {
+      const group = tasks.filter(t => ((t.skill_tags && t.skill_tags[0]) || 'general') === skill)
+      return `${skill}: ${group.filter(t => t.status === 'completed').length} of ${group.length} done`
+    }).join(', ') + '.'
+
   return (
     <div ref={wrapRef} className="glass-card p-5 overflow-hidden">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className="text-[15px] font-bold text-navy font-display" style={{ fontFamily: 'Fraunces, serif' }}>
+          <h2 className="text-[15px] font-bold text-navy font-display" style={{ fontFamily: 'Fraunces, serif' }}>
             Your skill sky
-          </h3>
-          <p className="text-[11px] text-navy/45 font-body mt-0.5">
+          </h2>
+          <p className="text-[11px] text-subtle font-body mt-0.5">
             Every task is a star, grouped into a constellation by skill. Finished ones shine bright; the rest glow faintly.
           </p>
         </div>
         <div className="flex gap-3 flex-shrink-0">
-          <div className="flex items-center gap-1.5"><span className="text-[12px]" style={{ color: '#F5C96A' }}>✦</span><span className="text-[10px] text-navy/45 font-body">done</span></div>
-          <div className="flex items-center gap-1.5"><span className="text-[12px] text-navy/30">○</span><span className="text-[10px] text-navy/45 font-body">to do</span></div>
+          <div className="flex items-center gap-1.5"><span aria-hidden="true" className="text-[12px]" style={{ color: 'var(--ink-amber)' }}>✦</span><span className="text-[10px] text-subtle font-body">done</span></div>
+          <div className="flex items-center gap-1.5"><span aria-hidden="true" className="text-[12px] text-subtle">○</span><span className="text-[10px] text-subtle font-body">to do</span></div>
         </div>
       </div>
 
       {tasks.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-12 text-center">
-          <div className="text-4xl mb-3 opacity-30">✦</div>
-          <p className="text-navy/35 text-sm font-body">Add tasks to light up your sky</p>
+          <div aria-hidden="true" className="text-4xl mb-3 opacity-30">✦</div>
+          <p className="text-subtle text-sm font-body">Add tasks to light up your sky</p>
         </div>
       ) : (
         <>
           <canvas
             ref={canvasRef}
+            role="img"
+            aria-label={summary}
             width={width}
             height={height}
             className="w-full rounded-2xl"
@@ -229,7 +241,7 @@ export default function ConstellationMap({ tasks, width: widthProp = 600, height
             {skillsPresent.map(skill => (
               <div key={skill} className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full inline-block" style={{ background: clusterColor(skill), boxShadow: `0 0 6px ${clusterColor(skill)}` }} />
-                <span className="text-[11px] text-navy/60 font-body capitalize">{skill}</span>
+                <span className="text-[11px] text-muted font-body capitalize">{skill}</span>
               </div>
             ))}
           </div>

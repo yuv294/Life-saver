@@ -1,6 +1,7 @@
 'use client'
 import { motion } from 'framer-motion'
 import { useEffect } from 'react'
+import { useMotionPref } from '@/lib/motion-context'
 
 const TEAL = '#00E5CC'
 const N = 14
@@ -11,13 +12,14 @@ interface Props {
 
 /** A teal comet/particle burst played once when a task is completed. */
 export default function CompletionBurst({ onDone }: Props) {
+  const { motionOff } = useMotionPref()
   useEffect(() => {
     const t = setTimeout(onDone, 900)
     return () => clearTimeout(t)
   }, [onDone])
 
   return (
-    <div className="absolute inset-0 z-30 flex items-center justify-center pointer-events-none overflow-visible">
+    <div aria-hidden="true" className="absolute inset-0 z-30 flex items-center justify-center pointer-events-none overflow-visible">
       {/* central flash */}
       <motion.div
         initial={{ scale: 0, opacity: 0.8 }}
@@ -37,7 +39,7 @@ export default function CompletionBurst({ onDone }: Props) {
         ✓
       </motion.div>
       {/* particles */}
-      {Array.from({ length: N }).map((_, i) => {
+      {!motionOff && Array.from({ length: N }).map((_, i) => {
         const angle = (i / N) * Math.PI * 2
         const dist = 50 + Math.random() * 40
         return (
