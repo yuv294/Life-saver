@@ -38,6 +38,7 @@
   --ink-coral:    #E18B75;
   --ink-slate:    #91A1C1;
   /* edges of inputs and checkboxes, at least 3:1 */
+  --focus-ring:   #A9C4FF;
   --control-edge: rgba(226, 233, 245, 0.50);
   /* button fills, dark enough at both ends for white text (4.5:1) in either theme */
   --btn-blue:     linear-gradient(135deg, #3F68C2 0%, #4971CE 100%);
@@ -77,6 +78,7 @@
   --ink-teal:     #206868;
   --ink-coral:    #A53E24;
   --ink-slate:    #4C6086;
+  --focus-ring:   #285ABD;
   --control-edge: rgba(26, 31, 53, 0.58);
 }
 
@@ -90,6 +92,14 @@ html, body {
   overflow-x: hidden;
   transition: background 0.4s ease, color 0.3s ease;
 }
+
+/* ── Keyboard focus: every interactive element gets the same clear ring ── */
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+/* containers that only receive focus from script or the skip link */
+main:focus, [role="dialog"]:focus { outline: none; }
 
 #star-canvas {
   position: fixed;

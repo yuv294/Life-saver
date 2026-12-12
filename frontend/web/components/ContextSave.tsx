@@ -94,7 +94,7 @@ export default function ContextSave({ taskId }: Props) {
                   onChange={(e) => setDump(e.target.value)}
                   rows={2}
                   placeholder="What's done, what you're thinking, what's next…"
-                  className="w-full px-3 py-2 rounded-xl border border-[var(--control-edge)] bg-[var(--field-bg)] text-navy placeholder:text-subtle text-[12.5px] font-body focus:outline-none focus:border-night-blue/40 transition-all"
+                  className="w-full px-3 py-2 rounded-xl border border-[var(--control-edge)] bg-[var(--field-bg)] text-navy placeholder:text-subtle text-[12.5px] font-body transition-all"
                   style={{ resize: 'none' }}
                 />
                 <div className="flex justify-end mt-2">

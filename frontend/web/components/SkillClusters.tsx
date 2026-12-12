@@ -28,7 +28,7 @@ export default function SkillClusters() {
           Cognitive sessions — batch by skill
         </span>
       </div>
-      <div className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1">
+      <div role="group" aria-label="Sessions by skill" tabIndex={0} className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1 rounded-2xl">
         {clusters.map((c, i) => {
           const col = skillColor(c.dominant_skill)
           return (

@@ -158,7 +158,7 @@ export default function TasksPage() {
           )}
 
           {/* Filters */}
-          <div role="group" aria-label="Filter tasks" className="flex gap-2 mb-6 overflow-x-auto pb-1">
+          <div role="group" aria-label="Filter tasks" className="flex gap-2 mb-5 -mx-1.5 overflow-x-auto p-1.5">
             {FILTERS.map(f => (
               <button
                 key={f.key}

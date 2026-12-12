@@ -99,7 +99,7 @@ export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
     setMediaRec(null)
   }
 
-  const inputClass = "w-full px-4 py-3 rounded-xl border border-[var(--control-edge)] bg-[var(--field-bg)] text-navy placeholder:text-subtle text-sm font-body focus:outline-none focus:border-night-blue/40 transition-all duration-200"
+  const inputClass = "w-full px-4 py-3 rounded-xl border border-[var(--control-edge)] bg-[var(--field-bg)] text-navy placeholder:text-subtle text-sm font-body transition-all duration-200"
 
   return (
     <AnimatePresence>
@@ -243,7 +243,7 @@ export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
                     <p id={`${ids}-deps`} className="text-[11px] uppercase tracking-widest text-subtle font-body mb-2">
                       Depends on <span className="text-subtle normal-case tracking-normal">(blocks this task until done)</span>
                     </p>
-                    <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto">
+                    <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto p-1 -m-1">
                       {existing.map(t => (
                         <button
                           type="button"
