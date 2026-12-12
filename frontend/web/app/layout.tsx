@@ -16,7 +16,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider>
           <AuthProvider>
             <StarField />
-            <div className="relative z-10 min-h-screen">
+            <div id="app-root" className="relative z-10 min-h-screen">
               {children}
             </div>
           </AuthProvider>
