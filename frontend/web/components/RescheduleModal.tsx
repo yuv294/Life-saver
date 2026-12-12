@@ -90,34 +90,34 @@ export default function RescheduleModal({ task, open, onClose, onDone }: Props) 
                 <h2 className="text-xl font-bold text-navy" style={{ fontFamily: 'Fraunces, serif' }}>
                   Reschedule
                 </h2>
-                <p className="text-navy/45 text-[13px] font-body mt-0.5 line-clamp-1">{task.title}</p>
+                <p className="text-subtle text-[13px] font-body mt-0.5 line-clamp-1">{task.title}</p>
                 {task.reschedule_count > 0 && (
-                  <p className="text-[11px] text-amber-600 font-body mt-1">
+                  <p className="text-[11px] text-ink-amber font-body mt-1">
                     ↺ Moved {task.reschedule_count} time{task.reschedule_count === 1 ? '' : 's'} already
                   </p>
                 )}
               </div>
-              <button onClick={onClose} className="w-8 h-8 rounded-full bg-navy/5 hover:bg-navy/10 flex items-center justify-center text-navy/40">✕</button>
+              <button onClick={onClose} className="w-8 h-8 rounded-full bg-navy/5 hover:bg-navy/10 flex items-center justify-center text-subtle">✕</button>
             </div>
 
             {loading ? (
               <div className="flex flex-col items-center py-12 gap-3">
                 <div className="w-8 h-8 rounded-full border-2 border-night-blue/20 border-t-night-blue animate-spin" />
-                <p className="text-navy/40 text-sm font-body">Finding viable windows…</p>
+                <p className="text-subtle text-sm font-body">Finding viable windows…</p>
               </div>
             ) : !opts ? (
-              <p className="text-coral/80 text-sm font-body py-8 text-center">Couldn’t load options. Try again.</p>
+              <p className="text-ink-coral text-sm font-body py-8 text-center">Couldn’t load options. Try again.</p>
             ) : opts.no_options ? (
               <div>
-                <div className="flex items-center gap-2 mb-3 text-amber-700">
+                <div className="flex items-center gap-2 mb-3 text-ink-amber">
                   <span>⚠️</span>
                   <span className="text-sm font-medium font-body">No viable windows before your deadline</span>
                 </div>
-                <p className="text-navy/55 text-[13px] font-body mb-4">When there’s no room left, the move isn’t the answer. Consider:</p>
+                <p className="text-muted text-[13px] font-body mb-4">When there’s no room left, the move isn’t the answer. Consider:</p>
                 <div className="space-y-2">
                   {opts.no_options_alternatives.map((alt, i) => (
                     <div key={i} className="flex items-start gap-2 rounded-xl bg-night-blue/[0.04] p-3">
-                      <span className="text-night-blue text-xs mt-0.5">{i + 1}</span>
+                      <span className="text-ink-blue text-xs mt-0.5">{i + 1}</span>
                       <span className="text-[13px] text-navy/70 font-body">{alt}</span>
                     </div>
                   ))}
@@ -125,13 +125,13 @@ export default function RescheduleModal({ task, open, onClose, onDone }: Props) 
               </div>
             ) : (
               <div>
-                <p className="text-xs font-medium text-navy/40 tracking-widest uppercase font-body mb-3">
+                <p className="text-xs font-medium text-subtle tracking-widest uppercase font-body mb-3">
                   {opts.windows.length} viable window{opts.windows.length === 1 ? '' : 's'}
                 </p>
 
                 {opts.requires_reason && (
                   <div className="mb-4">
-                    <p className="text-[13px] text-navy/60 font-body mb-2">
+                    <p className="text-[13px] text-muted font-body mb-2">
                       You’ve moved this a few times — what’s getting in the way?
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -139,15 +139,15 @@ export default function RescheduleModal({ task, open, onClose, onDone }: Props) 
                         <button
                           key={r.key}
                           onClick={() => { setReason(r.key); setNeedReasonError(false) }}
-                          className={`text-[12px] font-body px-3 py-1.5 rounded-full transition-all ${reason === r.key ? 'text-white' : 'text-navy/55 glass-card'}`}
-                          style={reason === r.key ? { background: 'linear-gradient(135deg,#6D8FD8,#8BA5E0)' } : {}}
+                          className={`text-[12px] font-body px-3 py-1.5 rounded-full transition-all ${reason === r.key ? 'text-white' : 'text-muted glass-card'}`}
+                          style={reason === r.key ? { background: 'var(--btn-blue)' } : {}}
                         >
                           {r.label}
                         </button>
                       ))}
                     </div>
                     {needReasonError && (
-                      <p className="text-[11px] text-coral mt-1.5 font-body">Pick a reason to continue.</p>
+                      <p className="text-[11px] text-ink-coral mt-1.5 font-body">Pick a reason to continue.</p>
                     )}
                   </div>
                 )}
@@ -163,18 +163,18 @@ export default function RescheduleModal({ task, open, onClose, onDone }: Props) 
                       <div className="flex items-center justify-between mb-2">
                         <div>
                           <span className="text-[15px] font-medium text-navy font-body">{dayLabel(w.start)}</span>
-                          <span className="text-[13px] text-navy/50 font-body ml-2">
+                          <span className="text-[13px] text-muted font-body ml-2">
                             {new Date(w.start).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}
                           </span>
                         </div>
-                        <span className="skill-badge" style={{ color: '#5BB082' }}>
+                        <span className="skill-badge" style={{ color: 'var(--ink-sage)' }}>
                           {w.label} energy
                         </span>
                       </div>
                       <div className="h-1.5 bg-navy/6 rounded-full overflow-hidden">
                         <div className="h-full rounded-full" style={{ width: `${w.energy_score * 100}%`, background: energyColor(w.energy_score) }} />
                       </div>
-                      <div className="flex items-center gap-3 mt-2 text-[11px] text-navy/40 font-body">
+                      <div className="flex items-center gap-3 mt-2 text-[11px] text-subtle font-body">
                         {w.tasks_displaced > 0 && <span>↔ displaces {w.tasks_displaced}</span>}
                         {w.cascade_impact > 0 && <span>🌊 affects {w.cascade_impact} downstream</span>}
                         {w.tasks_displaced === 0 && w.cascade_impact === 0 && <span>No conflicts</span>}

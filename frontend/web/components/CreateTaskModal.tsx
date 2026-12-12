@@ -98,7 +98,7 @@ export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
     setMediaRec(null)
   }
 
-  const inputClass = "w-full px-4 py-3 rounded-xl border border-navy/10 bg-[var(--field-bg)] text-navy placeholder-navy/30 text-sm font-body focus:outline-none focus:border-night-blue/40 transition-all duration-200"
+  const inputClass = "w-full px-4 py-3 rounded-xl border border-[var(--control-edge)] bg-[var(--field-bg)] text-navy placeholder:text-subtle text-sm font-body focus:outline-none focus:border-night-blue/40 transition-all duration-200"
 
   return (
     <AnimatePresence>
@@ -124,11 +124,11 @@ export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
                 <h2 className="text-xl font-bold text-navy" style={{ fontFamily: 'Fraunces, serif' }}>
                   Add a task
                 </h2>
-                <p className="text-navy/40 text-xs font-body mt-0.5">One small step at a time ✦</p>
+                <p className="text-subtle text-xs font-body mt-0.5">One small step at a time ✦</p>
               </div>
               <button
                 onClick={onClose}
-                className="w-8 h-8 rounded-full bg-navy/5 hover:bg-navy/10 flex items-center justify-center text-navy/40 hover:text-navy/60 transition-all"
+                className="w-8 h-8 rounded-full bg-navy/5 hover:bg-navy/10 flex items-center justify-center text-subtle hover:text-navy transition-all"
               >
                 ✕
               </button>
@@ -140,7 +140,7 @@ export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
                 <button
                   key={m}
                   onClick={() => setVoiceMode(m === 'voice')}
-                  className={`flex-1 py-2 rounded-xl text-sm font-medium font-body transition-all duration-200 ${voiceMode === (m === 'voice') ? 'bg-white text-navy shadow-sm' : 'text-navy/40 hover:text-navy/60'}`}
+                  className={`flex-1 py-2 rounded-xl text-sm font-medium font-body transition-all duration-200 ${voiceMode === (m === 'voice') ? 'bg-[var(--surface-hover)] text-navy shadow-sm ring-1 ring-[var(--control-edge)]' : 'text-subtle hover:text-navy'}`}
                 >
                   {m === 'text' ? '✍ Type' : '🎤 Voice'}
                 </button>
@@ -154,11 +154,11 @@ export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
                   whileTap={{ scale: 0.95 }}
                   onClick={recording ? stopRecording : startRecording}
                   disabled={saving}
-                  className={`w-20 h-20 rounded-full flex items-center justify-center text-3xl transition-all duration-300 ${recording ? 'bg-coral/20 border-2 border-coral animate-pulse' : 'border-2 border-night-blue/30 hover:border-night-blue bg-night-blue/5'}`}
+                  className={`w-20 h-20 rounded-full flex items-center justify-center text-3xl transition-all duration-300 ${recording ? 'bg-coral/20 border-2 border-coral animate-pulse' : 'border-2 border-[var(--control-edge)] hover:border-night-blue bg-night-blue/5'}`}
                 >
                   {saving ? '✦' : recording ? '⏹' : '🎤'}
                 </motion.button>
-                <p className="text-navy/50 text-sm font-body text-center">
+                <p className="text-muted text-sm font-body text-center">
                   {saving ? 'Gemini is thinking…' : recording ? 'Recording… tap to stop' : 'Tap to speak your task'}
                 </p>
               </div>
@@ -182,7 +182,7 @@ export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
                 />
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[10px] uppercase tracking-widest text-navy/45 font-body mb-1">Deadline</label>
+                    <label className="block text-[10px] uppercase tracking-widest text-subtle font-body mb-1">Deadline</label>
                     <input
                       type="date"
                       className={inputClass}
@@ -191,7 +191,7 @@ export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase tracking-widest text-navy/45 font-body mb-1">Est. hours</label>
+                    <label className="block text-[10px] uppercase tracking-widest text-subtle font-body mb-1">Est. hours</label>
                     <input
                       type="number"
                       inputMode="decimal"
@@ -205,7 +205,7 @@ export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-[10px] uppercase tracking-widest text-navy/45 font-body mb-1">Difficulty</label>
+                  <label className="block text-[10px] uppercase tracking-widest text-subtle font-body mb-1">Difficulty</label>
                   <select className={inputClass} value={form.complexity} onChange={set('complexity')}>
                     <option value="low">Easy</option>
                     <option value="medium">Medium</option>
@@ -225,8 +225,8 @@ export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
 
                 {existing.length > 0 && (
                   <div>
-                    <p className="text-[11px] uppercase tracking-widest text-navy/40 font-body mb-2">
-                      Depends on <span className="text-navy/25 normal-case tracking-normal">(blocks this task until done)</span>
+                    <p className="text-[11px] uppercase tracking-widest text-subtle font-body mb-2">
+                      Depends on <span className="text-subtle normal-case tracking-normal">(blocks this task until done)</span>
                     </p>
                     <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto">
                       {existing.map(t => (
@@ -234,8 +234,8 @@ export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
                           type="button"
                           key={t.id}
                           onClick={() => toggleDep(t.id)}
-                          className={`text-[12px] font-body px-2.5 py-1 rounded-full transition-all ${dependsOn.includes(t.id) ? 'text-white' : 'text-navy/55 glass-card'}`}
-                          style={dependsOn.includes(t.id) ? { background: 'linear-gradient(135deg,#6D8FD8,#8BA5E0)' } : {}}
+                          className={`text-[12px] font-body px-2.5 py-1 rounded-full transition-all ${dependsOn.includes(t.id) ? 'text-white' : 'text-muted glass-card'}`}
+                          style={dependsOn.includes(t.id) ? { background: 'var(--btn-blue)' } : {}}
                           title={t.title}
                         >
                           {dependsOn.includes(t.id) ? '✓ ' : ''}{t.title.length > 28 ? t.title.slice(0, 28) + '…' : t.title}
@@ -250,7 +250,7 @@ export default function CreateTaskModal({ open, onClose, onCreated }: Props) {
                   disabled={saving || !form.title.trim()}
                   className="w-full py-3 rounded-2xl text-white text-sm font-medium font-body transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50"
                   style={{
-                    background: 'linear-gradient(135deg, #6D8FD8 0%, #8BA5E0 100%)',
+                    background: 'var(--btn-blue)',
                     boxShadow: '0 4px 16px rgba(109, 143, 216, 0.3)',
                   }}
                 >

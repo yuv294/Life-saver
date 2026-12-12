@@ -71,7 +71,7 @@ export default function RecoveryMode({ tasks, onExit, onUpdate }: { tasks: Task[
             <button
               onClick={complete}
               className="w-full py-3 rounded-2xl text-white text-sm font-medium font-body transition-transform hover:-translate-y-0.5"
-              style={{ background: 'linear-gradient(135deg,#7EBF95,#6BAE84)' }}
+              style={{ background: 'var(--btn-sage)' }}
             >
               I did this one ✓
             </button>

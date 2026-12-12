@@ -36,7 +36,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
 
           <h1 style={{ fontFamily: 'Fraunces, serif', color: 'var(--text)', fontSize: 40, fontWeight: 900, lineHeight: 1.1 }}>
             Priority,<br />
-            <em style={{ fontStyle: 'italic', fontWeight: 300, color: 'var(--blue)' }}>not panic.</em>
+            <em style={{ fontStyle: 'italic', fontWeight: 300, color: 'var(--ink-blue)' }}>not panic.</em>
           </h1>
 
           <p className="text-sm font-light mt-3 mb-8 leading-relaxed" style={{ color: 'var(--text-muted)' }}>
@@ -54,7 +54,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
 
           <button onClick={signIn}
             className="w-full py-3.5 rounded-2xl font-semibold text-white text-sm transition-all duration-300 hover:-translate-y-0.5"
-            style={{ background: 'linear-gradient(135deg, var(--blue) 0%, var(--blue-bright) 100%)', boxShadow: '0 4px 20px rgba(109,143,216,0.4)' }}
+            style={{ background: 'var(--btn-blue)', boxShadow: '0 4px 20px rgba(109,143,216,0.4)' }}
           >
             Continue with Google
           </button>

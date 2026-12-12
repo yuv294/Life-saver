@@ -6,6 +6,7 @@ import { useAuth } from '@/lib/auth-context'
 import { EnergyWindow } from '@/lib/types'
 
 const COLOR: Record<string, string> = { peak: '#7EBF95', high: '#6D8FD8', medium: '#F5C96A', low: '#B8A9D4' }
+const INK: Record<string, string> = { peak: 'var(--ink-sage)', high: 'var(--ink-blue)', medium: 'var(--ink-amber)', low: 'var(--ink-lavender)' }
 const FIT: Record<string, string> = {
   peak: 'Prime time for your hardest, most analytical work.',
   high: 'Good window for focused, meaningful tasks.',
@@ -55,11 +56,11 @@ export default function EnergyNow() {
       </div>
       <div className="flex-1 min-w-0">
         <p className="text-[13px] font-medium text-navy font-body">
-          <span style={{ color: col }} className="capitalize">{now.label} energy</span> right now
+          <span style={{ color: INK[now.label] || 'var(--ink-blue)' }} className="capitalize">{now.label} energy</span> right now
         </p>
-        <p className="text-[12px] text-navy/50 font-body leading-snug">{FIT[now.label]}</p>
+        <p className="text-[12px] text-muted font-body leading-snug">{FIT[now.label]}</p>
         {microBreak && (
-          <p className="text-[11px] text-navy/40 font-body mt-1">
+          <p className="text-[11px] text-subtle font-body mt-1">
             ☕ Good micro-break around <b>{fmt(microBreak.start)}</b> (energy dips)
           </p>
         )}

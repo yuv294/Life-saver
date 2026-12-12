@@ -39,7 +39,7 @@ export default function VacationFinder() {
           <h3 className="text-[15px] font-bold text-navy" style={{ fontFamily: 'Fraunces, serif' }}>
             Breathing room
           </h3>
-          <p className="text-[11px] text-navy/40 font-body mt-0.5">Low-pressure windows to step away</p>
+          <p className="text-[11px] text-subtle font-body mt-0.5">Low-pressure windows to step away</p>
         </div>
       </div>
 
@@ -48,7 +48,7 @@ export default function VacationFinder() {
           <div className="w-6 h-6 rounded-full border-2 border-night-blue/20 border-t-night-blue animate-spin" />
         </div>
       ) : windows.length === 0 ? (
-        <p className="text-navy/35 text-sm font-body text-center py-6">
+        <p className="text-subtle text-sm font-body text-center py-6">
           {message || 'No clear windows in the next 90 days.'}
         </p>
       ) : (

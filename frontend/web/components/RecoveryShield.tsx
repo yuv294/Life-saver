@@ -43,16 +43,16 @@ export default function RecoveryShield() {
             🛡️
           </motion.span>
         ))}
-        <span className="text-[12px] text-navy/45 font-body ml-1">{remaining}/{TOTAL} left this month</span>
+        <span className="text-[12px] text-subtle font-body ml-1">{remaining}/{TOTAL} left this month</span>
       </div>
-      <p className="text-[11px] text-navy/45 font-body mb-3 leading-relaxed">
+      <p className="text-[11px] text-subtle font-body mb-3 leading-relaxed">
         Life happens. Use a shield to protect your streak on a day you can't show up.
       </p>
       <button
         onClick={use}
         disabled={busy || remaining <= 0}
         className="text-[12px] font-medium text-white px-3 py-1.5 rounded-xl font-body transition-transform hover:-translate-y-0.5 disabled:opacity-50"
-        style={{ background: 'linear-gradient(135deg,#B8A9D4,#9F8EC4)' }}
+        style={{ background: 'var(--btn-lavender)' }}
       >
         {justUsed ? '✓ Streak protected' : busy ? '…' : remaining <= 0 ? 'None left' : 'Use a recovery day'}
       </button>

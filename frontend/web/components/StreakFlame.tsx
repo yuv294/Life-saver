@@ -33,7 +33,7 @@ export default function StreakFlame() {
       >
         🔥
       </motion.span>
-      <span className="text-sm font-bold" style={{ color: 'var(--amber)' }}>{streak}</span>
+      <span className="text-sm font-bold" style={{ color: 'var(--ink-amber)' }}>{streak}</span>
     </motion.div>
   )
 }

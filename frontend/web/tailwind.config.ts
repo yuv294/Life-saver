@@ -19,6 +19,14 @@ const config: Config = {
         coral: '#E8A090',
         // theme-aware: light in dark mode, dark in light mode (see --navy-rgb in globals.css)
         navy: 'rgb(var(--navy-rgb) / <alpha-value>)',
+        // Text colours. Every one is at least 4.5:1 on cards, modals and the page in both
+        // themes (values in globals.css). Use these instead of faded text like text-navy/40.
+        muted: 'var(--text-muted)',
+        subtle: 'var(--text-faint)',
+        'ink-blue': 'var(--ink-blue)',
+        'ink-sage': 'var(--ink-sage)',
+        'ink-amber': 'var(--ink-amber)',
+        'ink-coral': 'var(--ink-coral)',
         'navy-light': '#2D3457',
         'star-white': '#F0EBE3',
       },

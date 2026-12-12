@@ -30,7 +30,7 @@ export default function HabitTracker() {
             {graduated ? 'Journey complete' : '21 / 90 journey'}
           </h3>
         </div>
-        <span className="text-[12px] text-navy/45 font-body">
+        <span className="text-[12px] text-subtle font-body">
           {graduated ? '✨ 90 days' : `${streak} day${streak === 1 ? '' : 's'}${next ? ` · ${next - streak} to ${LABELS[next]}` : ''}`}
         </span>
       </div>
@@ -45,7 +45,7 @@ export default function HabitTracker() {
           <p className="text-[15px] font-bold text-navy font-body mb-1" style={{ fontFamily: 'Fraunces, serif' }}>
             You made it — 90 days.
           </p>
-          <p className="text-[12.5px] text-navy/60 font-body leading-relaxed">
+          <p className="text-[12.5px] text-muted font-body leading-relaxed">
             This isn't a streak anymore — it's who you are now. We'll stop the counter here;
             the habit is yours to keep. 🌿
           </p>
@@ -70,7 +70,7 @@ export default function HabitTracker() {
                   borderColor: reached ? '#7EBF95' : 'rgba(26,31,53,0.15)',
                   boxShadow: reached ? '0 0 8px rgba(126,191,149,0.6)' : 'none',
                 }} />
-              <span className="absolute top-3 left-1/2 -translate-x-1/2 text-[9px] text-navy/40 font-body">{m}</span>
+              <span className="absolute top-3 left-1/2 -translate-x-1/2 text-[9px] text-subtle font-body">{m}</span>
             </div>
           )
         })}

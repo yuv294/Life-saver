@@ -102,7 +102,7 @@ export default function TasksPage() {
                 <h1 className="text-4xl font-bold text-navy" style={{ fontFamily: 'Fraunces, serif' }}>
                   Your tasks
                 </h1>
-                <p className="text-navy/40 text-sm font-body mt-1 font-light">
+                <p className="text-subtle text-sm font-body mt-1 font-light">
                   {tasks.filter(t => t.status !== 'completed').length} remaining · {tasks.filter(t => t.status === 'completed').length} complete
                 </p>
               </div>
@@ -110,7 +110,7 @@ export default function TasksPage() {
                 onClick={runAudit}
                 disabled={auditLoading}
                 className="text-sm font-semibold text-white font-body rounded-xl px-4 py-2.5 transition-transform hover:-translate-y-0.5 disabled:opacity-60 flex items-center gap-2"
-                style={{ background: 'linear-gradient(135deg, #6D8FD8 0%, #8BA5E0 100%)', boxShadow: '0 4px 16px rgba(109,143,216,0.4)' }}
+                style={{ background: 'var(--btn-blue)', boxShadow: '0 4px 16px rgba(109,143,216,0.4)' }}
               >
                 {auditLoading ? 'Auditing…' : '✦ Audit backlog'}
               </button>
@@ -132,18 +132,18 @@ export default function TasksPage() {
                 {auditResult.candidates.slice(0, 5).map((c: any) => (
                   <div key={c.task_id} className="border-b border-navy/5 last:border-0 pb-3 last:pb-0">
                     <div className="flex items-start gap-2 mb-1.5">
-                      <span className={`text-xs font-medium px-2 py-0.5 rounded-full font-body ${c.recommendation === 'abandon' ? 'bg-coral/15 text-coral' : 'bg-amber/20 text-amber-700'}`}>
+                      <span className={`text-xs font-medium px-2 py-0.5 rounded-full font-body ${c.recommendation === 'abandon' ? 'bg-coral/10 text-ink-coral' : 'bg-amber/10 text-ink-amber'}`}>
                         {c.recommendation}
                       </span>
-                      <span className="text-xs text-navy/60 font-body flex-1">{c.task_title} — {c.reason}</span>
+                      <span className="text-xs text-muted font-body flex-1">{c.task_title} — {c.reason}</span>
                     </div>
                     <div className="flex gap-1.5 pl-1">
                       {(['abandon', 'delegate', 'defer'] as const).map(a => (
                         <button
                           key={a}
                           onClick={() => applyAudit(c.task_id, a)}
-                          className={`text-[11px] font-body px-2.5 py-1 rounded-lg transition-all hover:-translate-y-0.5 ${a === c.recommendation ? 'text-white' : 'text-navy/55 glass-card'}`}
-                          style={a === c.recommendation ? { background: a === 'abandon' ? '#E08A76' : 'linear-gradient(135deg,#6D8FD8,#8BA5E0)' } : {}}
+                          className={`text-[11px] font-body px-2.5 py-1 rounded-lg transition-all hover:-translate-y-0.5 ${a === c.recommendation ? 'text-white' : 'text-muted glass-card'}`}
+                          style={a === c.recommendation ? { background: a === 'abandon' ? 'var(--btn-coral)' : 'var(--btn-blue)' } : {}}
                         >
                           {a === 'abandon' ? '🗑 Abandon' : a === 'delegate' ? '🤝 Delegate' : '⏳ Defer 2w'}
                         </button>
@@ -161,9 +161,9 @@ export default function TasksPage() {
               <button
                 key={f.key}
                 onClick={() => setFilter(f.key)}
-                className={`flex-shrink-0 px-4 py-1.5 rounded-2xl text-sm font-medium font-body transition-all duration-200 ${filter === f.key ? 'text-white' : 'text-navy/50 hover:text-navy/70 glass-card'}`}
+                className={`flex-shrink-0 px-4 py-1.5 rounded-2xl text-sm font-medium font-body transition-all duration-200 ${filter === f.key ? 'text-white' : 'text-muted hover:text-navy glass-card'}`}
                 style={filter === f.key ? {
-                  background: 'linear-gradient(135deg, #6D8FD8 0%, #8BA5E0 100%)',
+                  background: 'var(--btn-blue)',
                   boxShadow: '0 2px 12px rgba(109,143,216,0.3)',
                 } : {}}
               >
@@ -180,7 +180,7 @@ export default function TasksPage() {
           ) : filtered.length === 0 ? (
             <div className="glass-card p-12 text-center">
               <div className="text-3xl mb-3 opacity-30">✦</div>
-              <p className="text-navy/35 text-sm font-body">Nothing here yet</p>
+              <p className="text-subtle text-sm font-body">Nothing here yet</p>
             </div>
           ) : (
             <div className="space-y-8">
@@ -193,11 +193,11 @@ export default function TasksPage() {
                 >
                   <div className="flex items-center gap-2 mb-3">
                     <div className="constellation-dot" style={{ width: 5, height: 5 }} />
-                    <span className="text-xs font-medium text-navy/40 tracking-widest uppercase font-body">
+                    <span className="text-xs font-medium text-subtle tracking-widest uppercase font-body">
                       {cluster}
                     </span>
                     <div className="h-px flex-1 bg-navy/5" />
-                    <span className="text-[10px] text-navy/25 font-body">{clusterTasks.length}</span>
+                    <span className="text-[10px] text-subtle font-body">{clusterTasks.length}</span>
                   </div>
                   <div className="space-y-3">
                     {clusterTasks.map(t => (
@@ -219,7 +219,7 @@ export default function TasksPage() {
           onClick={() => setCreateOpen(true)}
           className="fixed bottom-8 right-8 w-14 h-14 rounded-full text-white text-xl flex items-center justify-center z-20 animate-glow-pulse"
           style={{
-            background: 'linear-gradient(135deg, #6D8FD8 0%, #8BA5E0 100%)',
+            background: 'var(--btn-blue)',
             boxShadow: '0 6px 24px rgba(109, 143, 216, 0.45)',
           }}
         >

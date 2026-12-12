@@ -63,7 +63,7 @@ export default function Nav({ onAdd }: { onAdd?: () => void }) {
         {onAdd && (
           <button onClick={onAdd}
             className="flex items-center gap-1.5 px-4 py-2 rounded-2xl text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 anim-pulse-glow"
-            style={{ background: 'linear-gradient(135deg, var(--blue) 0%, var(--blue-bright) 100%)' }}
+            style={{ background: 'var(--btn-blue)' }}
           >
             <span>+</span> Add Task
           </button>
@@ -85,14 +85,14 @@ export default function Nav({ onAdd }: { onAdd?: () => void }) {
             {user.photoURL
               ? <img src={user.photoURL} alt="" className="w-7 h-7 rounded-full" />
               : <div className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold"
-                  style={{ background: 'var(--blue)', color: '#fff' }}
+                  style={{ background: 'var(--btn-blue)', color: '#fff' }}
                 >{user.displayName?.[0] ?? '?'}</div>
             }
             <span className="hidden sm:inline font-medium">{user.displayName?.split(' ')[0]}</span>
           </button>
         ) : (
           <button onClick={signIn} className="text-sm font-semibold transition-colors"
-            style={{ color: 'var(--blue)' }}
+            style={{ color: 'var(--ink-blue)' }}
           >
             Sign in
           </button>

@@ -14,11 +14,11 @@ interface Diagnosis {
 }
 
 const TRIGGER_STYLE: Record<string, { bg: string; fg: string; emoji: string }> = {
-  ambiguity:   { bg: 'transparent', fg: '#6E94E0', emoji: '🌫️' },
-  fear:        { bg: 'transparent', fg: '#A98AD6', emoji: '🛡️' },
-  overwhelm:   { bg: 'transparent', fg: '#DE8068', emoji: '🌊' },
-  boredom:     { bg: 'transparent', fg: '#8FA0C0', emoji: '💤' },
-  resentment:  { bg: 'transparent', fg: '#CF9A2E', emoji: '🔥' },
+  ambiguity:   { bg: 'transparent', fg: 'var(--ink-blue)', emoji: '🌫️' },
+  fear:        { bg: 'transparent', fg: 'var(--ink-lavender)', emoji: '🛡️' },
+  overwhelm:   { bg: 'transparent', fg: 'var(--ink-coral)', emoji: '🌊' },
+  boredom:     { bg: 'transparent', fg: 'var(--ink-slate)', emoji: '💤' },
+  resentment:  { bg: 'transparent', fg: 'var(--ink-amber)', emoji: '🔥' },
 }
 
 interface Props {
@@ -56,7 +56,7 @@ export default function ProcrastinationInsight({ taskId, onStartFirstStep }: Pro
     <div className="mt-3 pt-3 border-t border-navy/5">
       <button
         onClick={analyze}
-        className="text-[11px] font-body text-night-blue/70 hover:text-night-blue transition-colors flex items-center gap-1.5"
+        className="text-[11px] font-body text-ink-blue hover:text-navy transition-colors flex items-center gap-1.5"
       >
         <span>🧭</span>
         {open ? 'Hide insight' : 'Why am I avoiding this?'}
@@ -73,12 +73,12 @@ export default function ProcrastinationInsight({ taskId, onStartFirstStep }: Pro
           >
             <div className="mt-3">
               {loading ? (
-                <div className="flex items-center gap-2 text-navy/40 text-[12px] font-body py-2">
+                <div className="flex items-center gap-2 text-subtle text-[12px] font-body py-2">
                   <div className="w-3 h-3 rounded-full border border-night-blue/30 border-t-night-blue animate-spin" />
                   Gemini is reading the pattern…
                 </div>
               ) : error ? (
-                <p className="text-[12px] text-coral/80 font-body py-1">Couldn’t analyze right now — try again in a moment.</p>
+                <p className="text-[12px] text-ink-coral font-body py-1">Couldn’t analyze right now — try again in a moment.</p>
               ) : d ? (
                 <div className="space-y-2.5">
                   <div className="flex items-center gap-2">
@@ -88,13 +88,13 @@ export default function ProcrastinationInsight({ taskId, onStartFirstStep }: Pro
                     >
                       {style!.emoji} {d.trigger}
                     </span>
-                    <span className="text-[11px] text-navy/40 font-body">the likely root</span>
+                    <span className="text-[11px] text-subtle font-body">the likely root</span>
                   </div>
                   <p className="text-[12.5px] text-navy/70 font-body font-light leading-relaxed">
                     {d.trigger_explanation}
                   </p>
                   <div className="rounded-xl bg-night-blue/[0.04] p-3">
-                    <p className="text-[10px] uppercase tracking-widest text-navy/35 font-body mb-1">Try this</p>
+                    <p className="text-[10px] uppercase tracking-widest text-subtle font-body mb-1">Try this</p>
                     <p className="text-[12.5px] text-navy/75 font-body leading-relaxed">{d.intervention}</p>
                   </div>
                   <div className="flex items-center justify-between gap-3 rounded-xl p-3" style={{ background: '#E3F1E8' }}>
@@ -107,7 +107,7 @@ export default function ProcrastinationInsight({ taskId, onStartFirstStep }: Pro
                     <button
                       onClick={onStartFirstStep}
                       className="flex-shrink-0 text-[11px] font-medium text-white px-3 py-1.5 rounded-xl font-body transition-transform hover:-translate-y-0.5"
-                      style={{ background: 'linear-gradient(135deg, #7EBF95 0%, #6BAE84 100%)' }}
+                      style={{ background: 'var(--btn-sage)' }}
                     >
                       Start →
                     </button>

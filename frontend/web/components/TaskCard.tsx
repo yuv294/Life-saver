@@ -61,7 +61,7 @@ export default function TaskCard({ task, onUpdate, compact = false }: Props) {
         {/* Complete checkbox */}
         <button
           onClick={handleComplete}
-          className="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full border-2 border-navy/20 hover:border-sage hover:bg-sage/10 transition-all duration-200 flex items-center justify-center"
+          className="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full border-2 border-[var(--control-edge)] hover:border-sage hover:bg-sage/10 transition-all duration-200 flex items-center justify-center"
           title="Mark complete"
         >
           <div className="w-2 h-2 rounded-full bg-transparent group-hover:bg-sage transition-colors duration-200" />
@@ -75,7 +75,7 @@ export default function TaskCard({ task, onUpdate, compact = false }: Props) {
           </div>
 
           {!compact && task.description && (
-            <p className="text-navy/45 text-[13px] font-body font-light mb-3 line-clamp-2 leading-relaxed">
+            <p className="text-subtle text-[13px] font-body font-light mb-3 line-clamp-2 leading-relaxed">
               {task.description}
             </p>
           )}
@@ -107,19 +107,19 @@ export default function TaskCard({ task, onUpdate, compact = false }: Props) {
                 className="w-2 h-2 rounded-full"
                 style={{ background: COMPLEXITY_DOTS[task.complexity] || '#B8A9D4' }}
               />
-              <span className="text-[11px] text-navy/35 font-body">{task.estimated_hours}h</span>
+              <span className="text-[11px] text-subtle font-body">{task.estimated_hours}h</span>
             </div>
 
             {/* Deadline */}
             {daysUntil !== null && (
-              <span className={`text-[11px] font-body ${daysUntil <= 1 ? 'text-coral font-medium' : daysUntil <= 3 ? 'text-amber-600' : 'text-navy/35'}`}>
+              <span className={`text-[11px] font-body ${daysUntil <= 1 ? 'text-ink-coral font-medium' : daysUntil <= 3 ? 'text-ink-amber' : 'text-subtle'}`}>
                 {daysUntil === 0 ? 'today' : daysUntil < 0 ? 'overdue' : `${daysUntil}d`}
               </span>
             )}
 
             {/* Rescheduled */}
             {task.reschedule_count > 0 && (
-              <span className="text-[11px] text-navy/25 font-body">↺ {task.reschedule_count}</span>
+              <span className="text-[11px] text-subtle font-body">↺ {task.reschedule_count}</span>
             )}
           </div>
         </div>
@@ -135,7 +135,7 @@ export default function TaskCard({ task, onUpdate, compact = false }: Props) {
           <ContextSave taskId={task.id} />
           <button
             onClick={() => setReschedOpen(true)}
-            className="mt-2 text-[11px] font-body text-navy/45 hover:text-navy/70 transition-colors flex items-center gap-1.5"
+            className="mt-2 text-[11px] font-body text-subtle hover:text-navy transition-colors flex items-center gap-1.5"
           >
             <span>🗓️</span> Reschedule
           </button>

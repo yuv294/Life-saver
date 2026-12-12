@@ -13,8 +13,8 @@
   --border:       rgba(109, 143, 216, 0.18);
   --border-hover: rgba(109, 143, 216, 0.35);
   --text:         #E8EEF7;
-  --text-muted:   rgba(232, 238, 247, 0.45);
-  --text-faint:   rgba(232, 238, 247, 0.22);
+  --text-muted:   rgba(232, 238, 247, 0.80);
+  --text-faint:   rgba(232, 238, 247, 0.66);
   --blue:         #6D8FD8;
   --blue-bright:  #8AABF0;
   --amber:        #F5A623;
@@ -29,6 +29,21 @@
   /* primary text/divider color as an RGB triplet so Tailwind `navy/NN` opacity works */
   --navy-rgb:     226 233 245;   /* light text for the night-sky theme */
   --field-bg:     rgba(255,255,255,0.06);
+  /* coloured text, at least 4.5:1 on cards and modals in this theme */
+  --ink-blue:     #81A2E4;
+  --ink-sage:     #5DB183;
+  --ink-amber:    #CF9A2E;
+  --ink-lavender: #B195DA;
+  --ink-teal:     #36B2B2;
+  --ink-coral:    #E18B75;
+  --ink-slate:    #91A1C1;
+  /* edges of inputs and checkboxes, at least 3:1 */
+  --control-edge: rgba(226, 233, 245, 0.50);
+  /* button fills, dark enough at both ends for white text (4.5:1) in either theme */
+  --btn-blue:     linear-gradient(135deg, #3F68C2 0%, #4971CE 100%);
+  --btn-sage:     linear-gradient(135deg, #3B7750 0%, #418258 100%);
+  --btn-lavender: linear-gradient(135deg, #8167B3 0%, #7059A3 100%);
+  --btn-coral:    linear-gradient(135deg, #B8452B 0%, #C4492D 100%);
 }
 
 /* ── LIGHT THEME (daytime sky) ── */
@@ -40,8 +55,8 @@
   --border:       rgba(109, 143, 216, 0.14);
   --border-hover: rgba(109, 143, 216, 0.3);
   --text:         #1A1F35;
-  --text-muted:   rgba(26, 31, 53, 0.50);
-  --text-faint:   rgba(26, 31, 53, 0.25);
+  --text-muted:   rgba(26, 31, 53, 0.80);
+  --text-faint:   rgba(26, 31, 53, 0.70);
   --blue:         #5278C8;
   --blue-bright:  #3B62BA;
   --amber:        #D4880A;
@@ -55,6 +70,14 @@
   --glow-blue:    0 0 20px rgba(109,143,216,0.12);
   --navy-rgb:     26 31 53;       /* dark text for the daytime theme */
   --field-bg:     rgba(255,255,255,0.75);
+  --ink-blue:     #285ABD;
+  --ink-sage:     #336A4C;
+  --ink-amber:    #795A1B;
+  --ink-lavender: #7442BD;
+  --ink-teal:     #206868;
+  --ink-coral:    #A53E24;
+  --ink-slate:    #4C6086;
+  --control-edge: rgba(26, 31, 53, 0.58);
 }
 
 * { box-sizing: border-box; padding: 0; margin: 0; }

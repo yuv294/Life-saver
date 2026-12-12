@@ -200,20 +200,20 @@ export default function ConstellationMap({ tasks, width: widthProp = 600, height
           <h3 className="text-[15px] font-bold text-navy font-display" style={{ fontFamily: 'Fraunces, serif' }}>
             Your skill sky
           </h3>
-          <p className="text-[11px] text-navy/45 font-body mt-0.5">
+          <p className="text-[11px] text-subtle font-body mt-0.5">
             Every task is a star, grouped into a constellation by skill. Finished ones shine bright; the rest glow faintly.
           </p>
         </div>
         <div className="flex gap-3 flex-shrink-0">
-          <div className="flex items-center gap-1.5"><span className="text-[12px]" style={{ color: '#F5C96A' }}>✦</span><span className="text-[10px] text-navy/45 font-body">done</span></div>
-          <div className="flex items-center gap-1.5"><span className="text-[12px] text-navy/30">○</span><span className="text-[10px] text-navy/45 font-body">to do</span></div>
+          <div className="flex items-center gap-1.5"><span className="text-[12px]" style={{ color: 'var(--ink-amber)' }}>✦</span><span className="text-[10px] text-subtle font-body">done</span></div>
+          <div className="flex items-center gap-1.5"><span className="text-[12px] text-subtle">○</span><span className="text-[10px] text-subtle font-body">to do</span></div>
         </div>
       </div>
 
       {tasks.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-12 text-center">
           <div className="text-4xl mb-3 opacity-30">✦</div>
-          <p className="text-navy/35 text-sm font-body">Add tasks to light up your sky</p>
+          <p className="text-subtle text-sm font-body">Add tasks to light up your sky</p>
         </div>
       ) : (
         <>
@@ -229,7 +229,7 @@ export default function ConstellationMap({ tasks, width: widthProp = 600, height
             {skillsPresent.map(skill => (
               <div key={skill} className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full inline-block" style={{ background: clusterColor(skill), boxShadow: `0 0 6px ${clusterColor(skill)}` }} />
-                <span className="text-[11px] text-navy/60 font-body capitalize">{skill}</span>
+                <span className="text-[11px] text-muted font-body capitalize">{skill}</span>
               </div>
             ))}
           </div>

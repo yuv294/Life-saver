@@ -46,7 +46,7 @@ export default function DailyBrief() {
         <div className="flex-1">
           <div className="flex items-center gap-2 mb-1.5">
             <span className="text-lg">🌙</span>
-            <span className="text-xs font-medium text-navy/40 tracking-widest uppercase font-body">
+            <span className="text-xs font-medium text-subtle tracking-widest uppercase font-body">
               Daily Clarity
             </span>
           </div>
@@ -56,7 +56,7 @@ export default function DailyBrief() {
           >
             {greeting}
           </h2>
-          <p className="text-navy/50 text-sm font-body font-light">
+          <p className="text-muted text-sm font-body font-light">
             Let's find one good place to begin.
           </p>
         </div>
@@ -66,7 +66,7 @@ export default function DailyBrief() {
           disabled={loading}
           className="flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-2xl text-white text-sm font-medium font-body transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60"
           style={{
-            background: 'linear-gradient(135deg, #6D8FD8 0%, #8BA5E0 100%)',
+            background: 'var(--btn-blue)',
             boxShadow: '0 4px 16px rgba(109, 143, 216, 0.3)',
           }}
         >
